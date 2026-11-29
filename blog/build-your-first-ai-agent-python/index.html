@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BCCZHYBK0B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BCCZHYBK0B');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<meta name="theme-color" content="#faf9f5">
+<title>How to Build Your First AI Agent in Python (No API Key Needed)</title>
+<meta name="description" content="Build your first AI agent in Python with no API key and no extra libraries. A goal, three tools and one simple loop, with full code you can run today.">
+<meta name="author" content="Shubhranil Layek">
+<link rel="canonical" href="https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/">
+<link rel="stylesheet" href="https://shubhranillayek.github.io/blog/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Build Your First AI Agent in Python (No API Key Needed)">
+<meta property="og:description" content="Build your first AI agent in Python with no API key and no extra libraries. A goal, three tools and one simple loop, with full code you can run today.">
+<meta property="og:url" content="https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/">
+<meta property="og:site_name" content="Shubhranil Layek">
+<meta property="og:image" content="https://shubhranillayek.github.io/assets/img/blog-first-ai-agent.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration for building your first AI agent in Python: a laptop with Python code beside a small robot in a decide, act and observe loop, with calculator, clock and weather tools below">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shubhranillayek.github.io/assets/img/blog-first-ai-agent.webp">
+<meta name="twitter:image:alt" content="Illustration for building your first AI agent in Python: a laptop with Python code beside a small robot in a decide, act and observe loop, with calculator, clock and weather tools below">
+<meta name="twitter:title" content="How to Build Your First AI Agent in Python (No API Key Needed)">
+<meta name="twitter:description" content="Build your first AI agent in Python with no API key and no extra libraries. A goal, three tools and one simple loop, with full code you can run today.">
+<meta property="article:published_time" content="2026-11-29T07:15:00Z">
+<meta property="article:modified_time" content="2026-11-29T07:15:00Z">
+<meta property="article:author" content="https://shubhranillayek.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/#article","headline":"How to Build Your First AI Agent in Python (No API Key Needed)","description":"Build your first AI agent in Python with no API key and no extra libraries. A goal, three tools and one simple loop, with full code you can run today.","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@id":"https://shubhranillayek.github.io/#person"},"publisher":{"@id":"https://shubhranillayek.github.io/#organization"},"image":{"@id":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/#primaryimage"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/"},"keywords":["build an AI agent in Python","AI agent tutorial","AgentForge","Python automation"],"inLanguage":"en"},{"@type":"Person","@id":"https://shubhranillayek.github.io/#person","name":"Shubhranil Layek","jobTitle":"Python Developer","url":"https://shubhranillayek.github.io/","sameAs":["https://github.com/shubhranillayek"]},{"@type":"Organization","@id":"https://shubhranillayek.github.io/#organization","name":"Shubhranil Layek","url":"https://shubhranillayek.github.io/"},{"@type":"ImageObject","@id":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/#primaryimage","url":"https://shubhranillayek.github.io/assets/img/blog-first-ai-agent.webp","width":1200,"height":630,"caption":"Diagram of a simple Python AI agent loop: a goal goes in, the agent picks a tool, reads the result and answers"},{"@type":"BreadcrumbList","@id":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shubhranillayek.github.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://shubhranillayek.github.io/blog/"},{"@type":"ListItem","position":3,"name":"How to Build Your First AI Agent in Python (No API Key Needed)","item":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/"}]},{"@type":"FAQPage","@id":"https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/#faq","mainEntity":[{"@type":"Question","name":"Is this really an AI agent if it uses rules instead of a model?","acceptedAnswer":{"@type":"Answer","text":"It is an agent in structure and a teaching model in the brain. The loop, tools, observation step and step limit are the real agent parts, and they do not change when a model takes over the decisions."}},{"@type":"Question","name":"Do I need an API key to build an AI agent in Python?","acceptedAnswer":{"@type":"Answer","text":"No. This tutorial runs with no key at all. You only need a key later, when you want a language model to make the decisions."}},{"@type":"Question","name":"Why not use LangChain or another agent framework from the start?","acceptedAnswer":{"@type":"Answer","text":"A framework hides the loop, and the loop is the lesson. Build it once by hand and every framework you meet later will look familiar."}},{"@type":"Question","name":"How long does it take to build this agent?","acceptedAnswer":{"@type":"Answer","text":"About 45 minutes for a careful first run, including reading the explanations. Typing the code alone takes ten to fifteen minutes."}},{"@type":"Question","name":"Can this agent run on my phone?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The usual route is to put the same loop behind a Telegram bot, or run it on a small server. Neither changes the agent code itself."}},{"@type":"Question","name":"What should I build after my first agent?","acceptedAnswer":{"@type":"Answer","text":"A second tool, then a third. Pick a job you do by hand every week and teach your agent that one job."}}]}]}</script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation"><a href="https://shubhranillayek.github.io/">Shubhranil Layek</a><div class="navlinks"><a href="https://shubhranillayek.github.io/">Home</a><a href="https://shubhranillayek.github.io/blog/" aria-current="true">Blog</a><a href="https://shubhranillayek.github.io/#projects">Projects</a><a href="https://shubhranillayek.github.io/#contact">Contact</a><button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode"><span class="ts-knob"><svg class="ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button></div></nav></header>
+<main id="main" class="wrap blog-main"><article class="post">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="https://shubhranillayek.github.io/">Home</a><span aria-hidden="true">/</span><a href="https://shubhranillayek.github.io/blog/">Blog</a><span aria-hidden="true">/</span><span>How to Build Your First AI Agent in Python</span></nav>
+<p class="eyebrow">Python &middot; AI Agents &middot; Tutorial</p>
+<p class="post-meta">Published <time datetime="2026-11-29T07:15:00Z">29 November 2026</time> &middot; 23 min read</p>
+<h1>How to Build Your First AI Agent in Python</h1>
+<p><strong>By <a href="https://shubhranillayek.github.io/">Shubhranil Layek</a></strong></p>
+
+<p><strong>An AI agent</strong> is a program that works toward a goal in steps. You give it a job, it picks a tool, uses the tool, reads what came back, and then decides if it is done or needs one more step. That small loop is the whole idea, and you can build a real one today in plain Python, with no API key, no paid service and no extra libraries to install.</p>
+<p>I am a final-year BCA student in Durgapur, and agents are where my own projects ended up. I started with simple Telegram bots, then built trackers and automation tools, and the biggest thing on my GitHub now is AgentForge, my framework for building AI agents. I told that full story in <a href="https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/">how I learned Python by building bots</a>. This post is the beginner version of the agent idea: the smallest agent that still does honest work, explained line by line, so a first-day beginner can run it and then change it.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong>
+- An AI agent is a goal plus a loop: decide, act, observe, repeat until the job is done or a step limit stops it.
+- A chatbot only replies. An agent uses tools, so it can fetch live data, do maths and finish small tasks.
+- You will build an agent with three tools: a safe calculator, a clock and a live weather lookup that needs no API key.
+- The brain in this first version is a few plain rules. Once the loop makes sense, swapping in a real AI model is a small step, not a new project.
+- Keep a step limit and print every step. Those two habits make an agent safe to run and easy to fix.</p>
+</blockquote>
+<figure style="margin:1.6rem 0"><img src="https://shubhranillayek.github.io/assets/img/blog-first-ai-agent.webp" alt="Illustration for building your first AI agent in Python: a laptop with Python code beside a small robot in a decide, act and observe loop, with calculator, clock and weather tools below" width="1200" height="630" style="max-width:100%;height:auto;border-radius:10px"></figure>
+<h2>What Is an AI Agent, in Simple Words?</h2>
+<p>An AI agent is software that is given a goal and then chooses its own next steps to reach that goal, using tools it can call, until the job is done or it needs a person. Anthropic, the company behind Claude, draws the line this way. In a workflow, the steps are fixed in code in advance. In an agent, the model itself directs the process and picks which tools to use (<a href="https://www.anthropic.com/research/building-effective-agents">Anthropic, Building Effective Agents</a>, December 2024, retrieved 29 November 2026).</p>
+<p>That one difference explains most of the noise around agents right now. Gartner made a clear prediction in a press release dated 26 August 2025. It said 40% of enterprise applications will have task-specific AI agents built in by the end of 2026, up from less than 5% in 2025 (<a href="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025">Gartner</a>, retrieved 29 November 2026). Companies are racing to add agents because a program that can pick its next step is useful in a way a fixed script is not.</p>
+<p>Here is the same idea in a table, using tools from my own desk:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Who decides the steps?</th>
+<th>Example from my projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chatbot</td>
+<td>Nobody. It only replies to what you type.</td>
+<td>A bot that answers "timings" with the shop hours.</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>You do, in advance, in code.</td>
+<td>A price tracker that checks a price every few hours and alerts on a drop.</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>The program does, inside limits you set.</td>
+<td>An assistant that reads your goal, picks a tool, checks the result and answers.</td>
+</tr>
+</tbody>
+</table>
+<p>The honest warning belongs here too. An agent that picks its own steps can also pick a wrong step. So every agent in this post runs with a hard step limit, and it prints each step as it goes. You can always see what it did, and it can never loop forever.</p>
+<h2>What You Will Build</h2>
+<p>You will build a small command-line agent in one Python file. You type a goal in plain words. The agent works out which tool fits, runs it, reads the result and answers you.</p>
+<p>It handles three kinds of goals on day one:</p>
+<ul>
+<li>Maths: "What is 23 * 6 + 4?" gets a worked-out answer, not a guess.</li>
+<li>Time: "What time is it?" reads your computer clock.</li>
+<li>Weather: "What is the weather in Durgapur?" fetches live weather from a free public API.</li>
+</ul>
+<p>For example, ask it something else, like "Tell me a joke", and it says so plainly: it does not have a tool for that yet. That plain refusal is a feature. An agent should know the edge of its own toolbox.</p>
+<p>The build takes about 45 minutes. Most of that is reading, not typing. The full code sits at the end of this post, and each step below adds one piece of it, so you can stop after any step and still have a program that runs.</p>
+<h2>What You Need</h2>
+<p>You need very little, and everything on this list is free:</p>
+<ul>
+<li>Python 3.10 or newer installed on your computer.</li>
+<li>A text editor such as VS Code, Notepad or TextEdit.</li>
+<li>An internet connection, but only for the weather tool.</li>
+<li>About 45 minutes.</li>
+</ul>
+<p>If Python is not installed yet, or words like terminal and virtual environment are new, start with the first sections of my <a href="https://shubhranillayek.github.io/blog/how-to-build-a-telegram-bot-with-python/">step-by-step guide to building a Telegram bot with Python</a>. It walks through installing Python on Windows, Mac and Linux in plain words, and everything there applies here too.</p>
+<p>One promise before we start: this agent uses only the Python standard library, the set of tools that ships inside Python itself. There is nothing to install with pip, and no account to create. When a tutorial asks a beginner for three API keys before line one, most beginners quit. We will not do that.</p>
+<h2>Step 1: Write the Tools</h2>
+<p><strong>A tool</strong> is just a Python function that does one small job and returns a clear answer as text. The agent in this post starts with two tools that need no internet at all: a calculator and a clock.</p>
+<p>Create a folder for the project, and inside it a file named <code>agent.py</code>. The top of the file looks like this:</p>
+<pre><code class="language-python">&quot;&quot;&quot;My first AI agent: a small goal loop with three tools. Standard library only.&quot;&quot;&quot;
+
+import ast
+import json
+import operator
+import re
+import urllib.parse
+import urllib.request
+from datetime import datetime
+
+MAX_STEPS = 5
+</code></pre>
+<p>That <code>MAX_STEPS = 5</code> line matters more than it looks. It is the guardrail: the agent may take at most five steps for one goal, then it must stop and report. Every agent needs a number like this.</p>
+<p>Now the calculator. Python has a built-in <code>eval()</code> that can work out maths, but never use it on text a user typed, because <code>eval()</code> will run any Python code hidden in that text, not just maths. The safe way is to read the expression as a tree and allow only numbers and the four basic operations:</p>
+<pre><code class="language-python">OPS = {ast.Add: operator.add, ast.Sub: operator.sub,
+       ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+
+def calculate(expression: str) -&gt; str:
+    &quot;&quot;&quot;Safely work out a maths expression like '23 * 6 + 4'.&quot;&quot;&quot;
+
+    def solve(node):
+        if isinstance(node, ast.Expression):
+            return solve(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in OPS:
+            return OPS[type(node.op)](solve(node.left), solve(node.right))
+        raise ValueError(&quot;Only numbers and + - * / are allowed&quot;)
+
+    tree = ast.parse(expression, mode=&quot;eval&quot;)
+    return f&quot;{expression} = {solve(tree)}&quot;
+</code></pre>
+<p>Read it slowly and it is friendly. <code>solve</code> walks the tree. A number returns itself. A sum works out its left and right sides, then adds them. Anything else, a name, a function call, a sneaky command, raises an error and stops. The tool can only ever do maths.</p>
+<p>The clock tool is three lines of real work:</p>
+<pre><code class="language-python">def get_time(_: str = &quot;&quot;) -&gt; str:
+    &quot;&quot;&quot;Return the current date and time on this computer.&quot;&quot;&quot;
+    return datetime.now().strftime(&quot;It is %I:%M %p on %A, %d %B %Y.&quot;)
+</code></pre>
+<p>Both tools take one text argument and return one text answer. Keep that shape for every tool you ever write. An agent brain, human or model, can only use tools it can understand at a glance.</p>
+<h2>Step 2: Add a Weather Tool That Talks to a Real API</h2>
+<p>Tools get interesting when they reach outside your computer. This one asks Open-Meteo, a free weather service that needs no API key, for the current weather in any city you name. I used the same service in <a href="https://shubhranillayek.github.io/blog/weathernow-javascript-weather-app-github/">WeatherNow, my JavaScript weather app</a>, and it is still the friendliest first API I know.</p>
+<p>It works in two calls. The first call turns a city name into latitude and longitude. The second call asks for the weather at those coordinates:</p>
+<pre><code class="language-python">def get_weather(city: str) -&gt; str:
+    &quot;&quot;&quot;Fetch the current weather for a city from Open-Meteo (free, no key).&quot;&quot;&quot;
+    query = urllib.parse.urlencode({&quot;name&quot;: city, &quot;count&quot;: 1})
+    with urllib.request.urlopen(
+        f&quot;https://geocoding-api.open-meteo.com/v1/search?{query}&quot;, timeout=10
+    ) as reply:
+        places = json.load(reply).get(&quot;results&quot;)
+    if not places:
+        return f&quot;I could not find a place called {city}.&quot;
+    place = places[0]
+    query = urllib.parse.urlencode({
+        &quot;latitude&quot;: place[&quot;latitude&quot;],
+        &quot;longitude&quot;: place[&quot;longitude&quot;],
+        &quot;current&quot;: &quot;temperature_2m,weather_code,wind_speed_10m&quot;,
+    })
+    with urllib.request.urlopen(
+        f&quot;https://api.open-meteo.com/v1/forecast?{query}&quot;, timeout=10
+    ) as reply:
+        now = json.load(reply)[&quot;current&quot;]
+    return (f&quot;{place['name']}: {now['temperature_2m']} C, &quot;
+            f&quot;wind {now['wind_speed_10m']} km/h.&quot;)
+</code></pre>
+<p>Two habits in this code are worth copying into every tool you write. First, the timeout: every web request gets <code>timeout=10</code>, so a slow or dead service can never freeze your agent. Second, the empty check: if the city is not found, the tool returns a clear sentence instead of crashing. A tool that explains its own failure gives the agent something useful to observe. You can read the service terms and docs at <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+<p>Now register all three tools in one place:</p>
+<pre><code class="language-python">TOOLS = {&quot;calculate&quot;: calculate, &quot;get_time&quot;: get_time, &quot;get_weather&quot;: get_weather}
+</code></pre>
+<p>That one dictionary is the agent's whole toolbox. Adding a skill later means adding one function and one line here. Nothing else in the program changes.</p>
+<h2>Step 3: Write the Brain That Picks a Tool</h2>
+<p><strong>The brain</strong> is the part of the agent that reads the goal and chooses a tool. Something has to do that job for every goal. In a large agent, a language model makes that choice, which is what Anthropic means by the model directing its own process. In this first agent, a small function makes the choice with plain rules, so you can see every decision and nothing is hidden inside a model:</p>
+<pre><code class="language-python">def decide(goal: str) -&gt; tuple[str, str] | None:
+    &quot;&quot;&quot;Return (tool_name, argument) or None when no tool fits.&quot;&quot;&quot;
+    text = goal.lower()
+    if &quot;weather&quot; in text:
+        match = re.search(r&quot;in\s+([a-zA-Z ]+?)[?.!]*$&quot;, goal.strip(), re.IGNORECASE)
+        return &quot;get_weather&quot;, (match.group(1).strip() if match else &quot;Durgapur&quot;)
+    if &quot;time&quot; in text or &quot;date&quot; in text or &quot;day&quot; in text:
+        return &quot;get_time&quot;, &quot;&quot;
+    match = re.search(r&quot;(\d[\d\s\+\-\*/\.\(\)]+)&quot;, goal)
+    if match and any(op in goal for op in &quot;+-*/&quot;):
+        return &quot;calculate&quot;, match.group(1).strip()
+    return None
+</code></pre>
+<p>The rules are simple on purpose. The word "weather" sends the goal to the weather tool, and the words after "in" become the city. Time words go to the clock. A run of numbers with a maths symbol goes to the calculator. And if nothing fits, <code>decide</code> returns <code>None</code>, which is the agent admitting it cannot help with this goal yet.</p>
+<p>Is a rule-based brain cheating? No, and the reason matters. The loop in the next step does not care who makes the decision. Today it is rules you wrote. Next month it can be a language model reading the same goal and the same tool list. The tools, the loop and the guardrails stay exactly the same. That is how real agent frameworks grow, and it is the path I took with AgentForge: get the loop honest first, then make the brain smarter.</p>
+<h2>Step 4: Close the Loop</h2>
+<p>Now the heart of the post. <strong>The loop</strong> is the repeating cycle that takes the goal, asks the brain for a decision, runs the tool, observes the result, and either answers or goes around again:</p>
+<pre><code class="language-python">def run_agent(goal: str) -&gt; str:
+    &quot;&quot;&quot;Run the agent loop for one goal and return the final answer.&quot;&quot;&quot;
+    print(f&quot;Goal: {goal}&quot;)
+    for step in range(1, MAX_STEPS + 1):
+        choice = decide(goal)
+        if choice is None:
+            return &quot;I do not have a tool for that yet. Teach me one!&quot;
+        tool_name, argument = choice
+        print(f&quot;Step {step}: using tool '{tool_name}' with '{argument}'&quot;)
+        try:
+            result = TOOLS[tool_name](argument)
+        except Exception as error:  # a failed tool is an observation too
+            result = f&quot;The tool failed: {error}&quot;
+        print(f&quot;Observed: {result}&quot;)
+        return result  # these simple goals finish in one tool step
+    return &quot;I ran out of steps before finishing.&quot;
+</code></pre>
+<p>Three details carry the whole design:</p>
+<ol>
+<li><strong>It prints every step.</strong> When an agent does something odd, the printed trace is how you find out why. Never run an agent you cannot watch.</li>
+<li><strong>A failed tool is an observation, not a crash.</strong> If the weather service is down, the loop catches the error and turns it into text the agent can report, instead of the whole program dying.</li>
+<li><strong>The step limit always wins.</strong> If the loop reaches <code>MAX_STEPS</code> without an answer, it stops and says so. Gartner also predicted, in June 2025, that over 40% of agentic AI projects will be cancelled by the end of 2027, with unclear value and weak risk controls among the reasons (<a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner</a>, retrieved 29 November 2026). Small limits and clear logs are the beginner version of those controls.</li>
+</ol>
+<p>Our simple goals finish in one tool step, so the loop returns after the first observation. A harder goal, like "check the weather in Durgapur and tell me if I need a jacket", would go around twice: once for the weather, once for the judgement. The loop you just wrote already supports that. Only <code>decide</code> needs to grow.</p>
+<p>Last piece: a small front door that keeps asking you for goals until you type quit:</p>
+<pre><code class="language-python">if __name__ == &quot;__main__&quot;:
+    print(&quot;Ask me about the time, the weather in a city, or a maths sum.&quot;)
+    print(&quot;Type 'quit' to stop.&quot;)
+    while True:
+        goal = input(&quot;\nYou: &quot;).strip()
+        if goal.lower() in {&quot;quit&quot;, &quot;exit&quot;}:
+            break
+        if goal:
+            print(&quot;Agent:&quot;, run_agent(goal))
+</code></pre>
+<h2>Step 5: Run It and Read the Trace</h2>
+<p>Save the file and run it from your terminal:</p>
+<pre><code class="language-bash">python3 agent.py
+</code></pre>
+<p>On Windows, use <code>python agent.py</code>. Then try these four goals, one at a time. I tested the full program on 29 November 2026 with Python 3.12, and the output below is copied from that run, with only the clock time as it was that morning:</p>
+<pre><code class="language-text">You: What is 23 * 6 + 4?
+Goal: What is 23 * 6 + 4?
+Step 1: using tool 'calculate' with '23 * 6 + 4'
+Observed: 23 * 6 + 4 = 142
+Agent: 23 * 6 + 4 = 142
+
+You: What is the weather in Durgapur?
+Goal: What is the weather in Durgapur?
+Step 1: using tool 'get_weather' with 'Durgapur'
+Observed: Durgapur: 26.7 C, wind 7.0 km/h.
+Agent: Durgapur: 26.7 C, wind 7.0 km/h.
+</code></pre>
+<p>Test it like a tester, not like a fan. This small table is the checklist I used:</p>
+<table>
+<thead>
+<tr>
+<th>Test goal</th>
+<th>Tool picked</th>
+<th>What good looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is 23 * 6 + 4?</td>
+<td>calculate</td>
+<td>The answer 142, with the sum shown.</td>
+</tr>
+<tr>
+<td>What time is it?</td>
+<td>get_time</td>
+<td>Your real local time and today's date.</td>
+</tr>
+<tr>
+<td>What is the weather in Kolkata?</td>
+<td>get_weather</td>
+<td>A live temperature and wind speed.</td>
+</tr>
+<tr>
+<td>Tell me a joke</td>
+<td>none</td>
+<td>A plain refusal, no crash, no made-up tool.</td>
+</tr>
+<tr>
+<td>Weather in a city that does not exist</td>
+<td>get_weather</td>
+<td>A clear "could not find" message.</td>
+</tr>
+</tbody>
+</table>
+<p>That last row is the one beginners skip. An agent is judged by how it behaves when things go wrong, because in real use things go wrong every day.</p>
+<h2>The Full Code in One Place</h2>
+<p>Here is the complete <code>agent.py</code>, the same pieces from the steps above joined together. Copy it, run it, then change one thing at a time.</p>
+<details>
+<summary>Click to expand the full source code</summary>
+<pre><code class="language-python">&quot;&quot;&quot;My first AI agent: a small goal loop with three tools. Standard library only.&quot;&quot;&quot;
+
+import ast
+import json
+import operator
+import re
+import urllib.parse
+import urllib.request
+from datetime import datetime
+
+MAX_STEPS = 5
+
+&quot;&quot;&quot;Tools: small functions that do one real job.&quot;&quot;&quot;
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub,
+       ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+
+def calculate(expression: str) -&gt; str:
+    &quot;&quot;&quot;Safely work out a maths expression like &#x27;23 * 6 + 4&#x27;.&quot;&quot;&quot;
+
+    def solve(node):
+        if isinstance(node, ast.Expression):
+            return solve(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in OPS:
+            return OPS[type(node.op)](solve(node.left), solve(node.right))
+        raise ValueError(&quot;Only numbers and + - * / are allowed&quot;)
+
+    tree = ast.parse(expression, mode=&quot;eval&quot;)
+    return f&quot;{expression} = {solve(tree)}&quot;
+
+
+def get_time(_: str = &quot;&quot;) -&gt; str:
+    &quot;&quot;&quot;Return the current date and time on this computer.&quot;&quot;&quot;
+    return datetime.now().strftime(&quot;It is %I:%M %p on %A, %d %B %Y.&quot;)
+
+
+def get_weather(city: str) -&gt; str:
+    &quot;&quot;&quot;Fetch the current weather for a city from Open-Meteo (free, no key).&quot;&quot;&quot;
+    query = urllib.parse.urlencode({&quot;name&quot;: city, &quot;count&quot;: 1})
+    with urllib.request.urlopen(
+        f&quot;https://geocoding-api.open-meteo.com/v1/search?{query}&quot;, timeout=10
+    ) as reply:
+        places = json.load(reply).get(&quot;results&quot;)
+    if not places:
+        return f&quot;I could not find a place called {city}.&quot;
+    place = places[0]
+    query = urllib.parse.urlencode({
+        &quot;latitude&quot;: place[&quot;latitude&quot;],
+        &quot;longitude&quot;: place[&quot;longitude&quot;],
+        &quot;current&quot;: &quot;temperature_2m,weather_code,wind_speed_10m&quot;,
+    })
+    with urllib.request.urlopen(
+        f&quot;https://api.open-meteo.com/v1/forecast?{query}&quot;, timeout=10
+    ) as reply:
+        now = json.load(reply)[&quot;current&quot;]
+    return (f&quot;{place[&#x27;name&#x27;]}: {now[&#x27;temperature_2m&#x27;]} C, &quot;
+            f&quot;wind {now[&#x27;wind_speed_10m&#x27;]} km/h.&quot;)
+
+
+TOOLS = {&quot;calculate&quot;: calculate, &quot;get_time&quot;: get_time, &quot;get_weather&quot;: get_weather}
+
+&quot;&quot;&quot;The brain: pick the next tool for the goal.&quot;&quot;&quot;
+
+def decide(goal: str) -&gt; tuple[str, str] | None:
+    &quot;&quot;&quot;Return (tool_name, argument) or None when no tool fits.&quot;&quot;&quot;
+    text = goal.lower()
+    if &quot;weather&quot; in text:
+        match = re.search(r&quot;in\s+([a-zA-Z ]+?)[?.!]*$&quot;, goal.strip(), re.IGNORECASE)
+        return &quot;get_weather&quot;, (match.group(1).strip() if match else &quot;Durgapur&quot;)
+    if &quot;time&quot; in text or &quot;date&quot; in text or &quot;day&quot; in text:
+        return &quot;get_time&quot;, &quot;&quot;
+    match = re.search(r&quot;(\d[\d\s\+\-\*/\.\(\)]+)&quot;, goal)
+    if match and any(op in goal for op in &quot;+-*/&quot;):
+        return &quot;calculate&quot;, match.group(1).strip()
+    return None
+
+
+&quot;&quot;&quot;The loop: decide, act, observe, repeat.&quot;&quot;&quot;
+
+def run_agent(goal: str) -&gt; str:
+    &quot;&quot;&quot;Run the agent loop for one goal and return the final answer.&quot;&quot;&quot;
+    print(f&quot;Goal: {goal}&quot;)
+    for step in range(1, MAX_STEPS + 1):
+        choice = decide(goal)
+        if choice is None:
+            return &quot;I do not have a tool for that yet. Teach me one!&quot;
+        tool_name, argument = choice
+        print(f&quot;Step {step}: using tool &#x27;{tool_name}&#x27; with &#x27;{argument}&#x27;&quot;)
+        try:
+            result = TOOLS[tool_name](argument)
+        except Exception as error:  # a failed tool is an observation too
+            result = f&quot;The tool failed: {error}&quot;
+        print(f&quot;Observed: {result}&quot;)
+        return result  # these simple goals finish in one tool step
+    return &quot;I ran out of steps before finishing.&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;Ask me about the time, the weather in a city, or a maths sum.&quot;)
+    print(&quot;Type &#x27;quit&#x27; to stop.&quot;)
+    while True:
+        goal = input(&quot;\nYou: &quot;).strip()
+        if goal.lower() in {&quot;quit&quot;, &quot;exit&quot;}:
+            break
+        if goal:
+            print(&quot;Agent:&quot;, run_agent(goal))</code></pre>
+</details>
+<h2>Common Mistakes and Fixes</h2>
+<p>Almost every first run hits one of these. They are all small, and the trace tells you which one you have.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What you see</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old Python version</td>
+<td>An error pointing at the <code>tuple[str, str] \| None</code> line</td>
+<td>Install Python 3.10 or newer, then run the file again.</td>
+</tr>
+<tr>
+<td>Weather tool fails at once</td>
+<td>"The tool failed" with a long network error</td>
+<td>Check your internet connection. The weather tool is the only part that goes online.</td>
+</tr>
+<tr>
+<td>Agent picks the wrong tool</td>
+<td>The trace shows a tool that does not match your goal</td>
+<td>Read the goal like <code>decide</code> does. A goal with both a time word and numbers may match an early rule first; reorder the rules.</td>
+</tr>
+<tr>
+<td>City not found</td>
+<td>"I could not find a place called..."</td>
+<td>Check the spelling, and try the nearest bigger city. Small place names are often listed under a district name.</td>
+</tr>
+<tr>
+<td>Program seems frozen</td>
+<td>Nothing happens after you press Enter</td>
+<td>It is waiting at the <code>You:</code> prompt, or a web request is finishing. Wait for the 10 second timeout, then check the trace.</td>
+</tr>
+</tbody>
+</table>
+<h2>What Building AgentForge Taught Me About Agents</h2>
+<p>AgentForge, the agent framework on my GitHub profile, is this same loop grown up. The tools are bigger, the brain is a real model, and the state is kept between steps. But the shape never changed: a goal comes in, a decision is made, a tool runs, the result is observed, and the loop either answers or goes around again, inside a step limit.</p>
+<p>Building it taught me three things that no diagram taught me.</p>
+<p>First, most of the work is the tools, not the brain. A careful tool with a timeout and a clear failure message is worth more than a clever prompt. My <a href="https://shubhranillayek.github.io/blog/price-tracker-bot-amazon-flipkart-telegram/">Amazon and Flipkart price tracker bot</a> is a workflow, not an agent, and it still taught me this: the fetching, storing and comparing had to be solid before any smart decision on top was worth anything.</p>
+<p>Second, an agent you cannot watch is an agent you cannot trust. Print the steps. Keep the logs. When my bots run while I sleep, the log is the only reason I know what they did.</p>
+<p>Third, small and finished beats large and planned. This one-file agent is a toy, and it is also complete: it runs, it answers, it refuses what it cannot do. AgentForge started exactly here, with a loop I could read in one sitting.</p>
+<h2>How to Make It Smarter Next</h2>
+<p>When this version feels easy, you have three honest upgrades, in the order I would do them:</p>
+<ol>
+<li><strong>Give it a model for a brain.</strong> Replace the rules in <code>decide</code> with a call to a language model that reads the goal and your tool list and picks one. My <a href="https://shubhranillayek.github.io/blog/how-to-build-a-telegram-chatbot-with-google-ai-studio/">guide to building a Telegram chatbot with Gemini in n8n</a> shows the free Gemini API key part, and the same key works from Python.</li>
+<li><strong>Add one tool of your own.</strong> A tool that reads your notes file, checks a price, or fetches headlines from an RSS feed. One function, one line in <code>TOOLS</code>, one rule in <code>decide</code>.</li>
+<li><strong>Give it a face.</strong> Connect the loop to a Telegram bot so the agent lives on your phone. The bot guide linked earlier in this post covers the Telegram side step by step.</li>
+</ol>
+<p>Google's own guidance for appearing in AI answers says the same thing this post tries to do: publish content with real, first-hand experience that a reader can check, and the normal rules of good SEO still apply (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central, AI optimization guide</a>, retrieved 29 November 2026). Working code that you ran yourself is the strongest version of that.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this really an AI agent if it uses rules instead of a model?</h3>
+<p>It is an agent in structure and a teaching model in the brain. The loop, the tools, the observation step and the step limit are the real agent parts, and they do not change when a model takes over the decisions. Anthropic's own writing makes the same split: workflows follow fixed code paths, agents let the model direct the process. This post builds the fixed path first so you can see the machine, then shows you where the model plugs in.</p>
+<h3>Do I need an API key to build an AI agent in Python?</h3>
+<p>No. This whole post runs with no key at all, because the weather service is free without one and the brain is rules. You only need a key later, when you want a language model to make the decisions, and free tiers from providers like Google AI Studio cover learning projects well.</p>
+<h3>Why not use LangChain or another agent framework from the start?</h3>
+<p>Frameworks are fine tools, and I use libraries happily in bigger projects. But a framework hides the loop, and the loop is the lesson. Build it once by hand, in about a hundred lines you fully understand, and every framework you meet later will look familiar instead of magical.</p>
+<h3>How long does it take to build this agent?</h3>
+<p>About 45 minutes for a careful first run, including reading the explanations. Typing the code alone takes ten to fifteen minutes. If you get stuck, the mistakes table above covers the failures I see most often.</p>
+<h3>Can this agent run on my phone?</h3>
+<p>Not directly, because it runs in a terminal on your computer. The usual route is to put the same loop behind a Telegram bot, which gives it a phone interface for free, or to run it on a small server. Both are upgrades in the list above, and neither changes the agent code itself.</p>
+<h3>What should I build after my first agent?</h3>
+<p>A second tool. Then a third. An agent grows by its toolbox, not by its promises. Pick a job you do by hand every week, like checking a price or reading the morning headlines, and teach your agent that one job. That is the same ladder my own projects climbed, one working tool at a time.</p>
+<h2>Sources</h2>
+<p>I fact-checked each statistic below against the publisher page on 29 November 2026.</p>
+<ul>
+<li>Anthropic, "Building Effective Agents", 19 December 2024. Retrieved 29 November 2026. https://www.anthropic.com/research/building-effective-agents</li>
+<li>Gartner, "Gartner Predicts 40% of Enterprise Apps Will Feature Task-Specific AI Agents by 2026, Up from Less Than 5% in 2025", press release, 26 August 2025. Retrieved 29 November 2026. https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025</li>
+<li>Gartner, "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027", press release, 25 June 2025. Retrieved 29 November 2026. https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027</li>
+<li>Google Search Central, "Optimizing your website for generative AI features on Google Search". Retrieved 29 November 2026. https://developers.google.com/search/docs/fundamentals/ai-optimization-guide</li>
+<li>Open-Meteo, free weather API documentation. Retrieved 29 November 2026. https://open-meteo.com/</li>
+</ul>
+<h2>About the Author</h2>
+<p>I am Shubhranil Layek, a final-year BCA student at BCET Durgapur (MAKAUT, graduating July 2027) and a Python developer building Telegram bots, automation tools and AI agents. My projects, including AgentForge, are on <a href="https://github.com/shubhranillayek">my GitHub profile</a>. Alongside college, I take on freelance projects: bots, chatbots and small automations for shops and small businesses in and around Durgapur, West Bengal. If a repetitive job on your desk could be a tool like the one in this post, contact me at subhralayek7@gmail.com and I will tell you plainly how I would build it.</p>
+</article></main>
+<footer><div class="wrap">Shubhranil Layek &middot; Python developer &middot; <a href="https://shubhranillayek.github.io/">Developer profile</a> &middot; <a href="https://shubhranillayek.github.io/blog/">Blog</a> &middot; <a href="https://github.com/shubhranillayek">GitHub and project source</a></div></footer>
+<script>
+(function(){
+  var btn=document.querySelector(".theme-switch");
+  if(!btn)return;
+  var root=document.documentElement;
+  function sync(){
+    var d=root.dataset.theme==="dark";
+    btn.setAttribute("aria-checked",d?"true":"false");
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute("content",d?"#1f1e1b":"#faf9f5");
+  }
+  sync();
+  btn.addEventListener("click",function(e){
+    var next=root.dataset.theme==="dark"?"light":"dark";
+    function apply(){
+      root.dataset.theme=next;
+      try{localStorage.setItem("theme",next);}catch(_){}
+      sync();
+    }
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(document.startViewTransition&&!reduced){
+      var x=e.clientX||window.innerWidth-70;
+      var y=e.clientY||40;
+      var r=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
+      var vt=document.startViewTransition(apply);
+      vt.ready.then(function(){
+        root.animate(
+          {clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+r+"px at "+x+"px "+y+"px)"]},
+          {duration:750,easing:"ease-in-out",pseudoElement:"::view-transition-new(root)"}
+        );
+      }).catch(function(){});
+    }else{
+      root.classList.add("theming");
+      apply();
+      setTimeout(function(){root.classList.remove("theming");},500);
+    }
+  });
+})();
+</script>
+<script>
+(function(){var bar=document.getElementById("scrollProgressBar");if(!bar)return;function upd(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";}document.addEventListener("scroll",upd,{passive:true});upd();})();
+</script>
+</body>
+</html>
