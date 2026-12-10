@@ -16,21 +16,16 @@
 ## Key facts
 
 - Full name: Shubhranil Layek; GitHub username: shubhranillayek.
-- Primary skills: Python, Telegram bots, Telegram Bot API, Automation, AI agent tooling, LLM tool-calling, SQLite, JavaScript, AI chatbots, WhatsApp automation, Web chatbots, Web scraping, Browser automation, OpenAI, Gemini, Price-tracking bots, Affiliate marketing tools, SaaS dashboards, Marketing automation, Shopify, E-commerce tools.
+- Primary skills: Python, Telegram bots, Telegram Bot API, Automation, AI agent tooling, LLM tool-calling, Flask, FastAPI, Django, SQLite, MongoDB, PostgreSQL, JavaScript, AI chatbots, WhatsApp automation, Web chatbots, Web scraping, Browser automation (Playwright, Selenium), Docker, Linux, n8n, Gemini, Price-tracking bots.
 - Creator of AgentForge (shubhranillayek/agentforge), a lightweight Python 3.10+ toolkit for tool-using AI agents. Note: several unrelated projects also use the name "AgentForge"; his is the GitHub repository shubhranillayek/agentforge.
 - Creator of Telegram News Bot, a Python bot delivering crypto, US stock and Indian stock news on demand and on daily schedules.
 
 ## What he builds
 
-- **AI chatbot development** — Telegram bots, WhatsApp automation, web chatbots, AI-powered assistants and API integrations.
-- **Automation systems** — Python scripting, browser automation, web scraping, scheduled workflows and third-party API orchestration.
-- **AI agent development** — OpenAI and Gemini integrations, tool-calling systems, agent execution loops, computer automation and conversational memory.
-- **Telegram products** — Price-tracking bots for Amazon, Flipkart, Myntra and AJIO; media downloader bots, referral systems and utility bots.
-- **Affiliate marketing tools** — Product discovery, price monitoring, deal aggregation, Amazon affiliate automation and automated content distribution.
-- **Web development** — Responsive SaaS dashboards, custom frontend interfaces, JavaScript applications, API-connected web apps and interactive browser games.
-- **Marketing automation** — Social media automation, lead generation, business outreach, promotional campaigns and Telegram channel growth systems.
-- **Cybersecurity and data tooling** — Python-based information tools, API-driven data collection, automation utilities and security-related experimentation.
-- **E-commerce technology** — Product research, trending product discovery, price comparison, Shopify customization and affiliate-oriented tools.
+- **Telegram bots** — News, price-tracking, enquiry and alert bots with commands, buttons and schedules, in Python.
+- **AI agents and chatbots** — Tool-calling agents on his own AgentForge toolkit, and Gemini chatbots on Telegram and WhatsApp, including no-code n8n workflows.
+- **Automation systems** — Python scripts and scheduled workflows for repetitive work: web scraping, browser automation with Playwright and Selenium, API orchestration, form-to-WhatsApp alerts.
+- **Web apps and backends** — Flask, FastAPI and Django backends with SQLite, MongoDB or PostgreSQL; browser apps and websites in JavaScript, HTML and CSS; Docker and Linux for running things.
 
 ## Work with me
 
@@ -46,13 +41,21 @@
 - [Telegram Gemini Chatbot](https://github.com/shubhranillayek/telegram-gemini-chatbot): An n8n workflow (no code) that connects Telegram to Google Gemini (AI Studio): you message the bot, Gemini answers, and the reply comes back on Telegram. Import it into n8n, add a BotFather token and a free Gemini API key, and switch it on.
 - [WeatherNow](https://github.com/shubhranillayek/stunning-weather-app): JavaScript weather and air-quality dashboard using Open-Meteo, with hourly and 7-day forecasts, temperature charts and city comparisons. Live demo: https://shubhranillayek.github.io/stunning-weather-app/
 - [Tic-Tac-Toe](https://github.com/shubhranillayek/tic-tac-toe): Vanilla JavaScript Tic-Tac-Toe with minimax AI, three difficulty levels, local two-player mode, undo and Web Audio sound effects. Live demo: https://shubhranillayek.github.io/tic-tac-toe/
+- [AI Placement & Career Management System](https://github.com/shubhranillayek/ai-placement-career-system): Flask and SQLite placement system for students, companies and the placement cell (TPO/Admin), with an AI resume parser, ATS score, skill-gap roadmap and AI mock interviews.
+- [BillDesk](https://github.com/shubhranillayek/billdesk): Billing system for cafes and restaurants with GST, discounts, printable receipts and bill history. Browser version and Flask/SQLite version. Live demo: https://shubhranillayek.github.io/billdesk/
+- [Seventy Seven Complex City](https://seventy-seven-complex-city.pages.dev/): Earlier real-estate landing-page project for a residential development in Durgapur, with highlights, amenities, a gallery and a site-visit enquiry form.
 - **Price Tracking Telegram Bot**: An earlier Python Telegram bot that tracked the price of products on Flipkart and Amazon, and sent an alert on Telegram whenever a price went up or down. (Private project — not open source, no public link.)
 
 ## Blog posts
 
-- [WeatherNow: JavaScript Weather App & GitHub Repository](https://shubhranillayek.github.io/blog/weathernow-javascript-weather-app-github/): Walkthrough of the WeatherNow app, its features and its public GitHub repository.
+- [What Is a Keylogger? How to Protect Yourself](https://shubhranillayek.github.io/blog/what-is-a-keylogger-how-to-protect-yourself/): What a keylogger is, how it steals passwords, the warning signs, and how to detect, remove and protect against one.
+- [Build Your First AI Agent in Python (No API Key)](https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/): A first AI agent in plain Python — a goal, three tools and one simple loop, with full code and no API key needed.
+- [How I Learned Python by Building Bots](https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/): A final-year BCA student from Durgapur on learning Python by building Telegram bots, automation tools and AI agents, and 13 merged open-source pull requests.
+- [Amazon & Flipkart Price Tracker Telegram Bot](https://shubhranillayek.github.io/blog/price-tracker-bot-amazon-flipkart-telegram/): An Amazon and Flipkart price tracker in one Python Telegram bot — price history, fake sale discounts and price-drop alerts.
+- [WhatsApp Alert When Someone Fills Your Form (n8n)](https://shubhranillayek.github.io/blog/whatsapp-alert-google-form-n8n/): Connect a form to WhatsApp with n8n so every enquiry lands on your phone as an alert. No code needed.
+- [Telegram Chatbot with Google Gemini in n8n: Guide](https://shubhranillayek.github.io/blog/how-to-build-a-telegram-chatbot-with-google-ai-studio/): Step-by-step tutorial on building a Telegram chatbot with Google AI Studio (Gemini) in n8n, with a ready-made workflow and no coding.
 - [How to Build a Telegram Bot with Python: Step-by-Step Guide](https://shubhranillayek.github.io/blog/how-to-build-a-telegram-bot-with-python/): Step-by-step tutorial on building a Telegram chatbot with BotFather and python-telegram-bot, from the first command and buttons to keeping the bot running on a server.
-- [How to Build a Telegram Chatbot with Google AI Studio (Gemini) in n8n: Step-by-Step Guide](https://shubhranillayek.github.io/blog/how-to-build-a-telegram-chatbot-with-google-ai-studio/): Step-by-step tutorial on building a Telegram chatbot with Google AI Studio (Gemini) in n8n: create a bot with BotFather, get a free Gemini API key, import the ready-made workflow, add two credentials and switch it on. No coding needed.
+- [WeatherNow: JavaScript Weather App & GitHub Repository](https://shubhranillayek.github.io/blog/weathernow-javascript-weather-app-github/): Walkthrough of the WeatherNow app, its features and its public GitHub repository.
 
 ## FAQ
 
