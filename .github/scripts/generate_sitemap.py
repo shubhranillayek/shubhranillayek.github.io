@@ -64,6 +64,8 @@ def page_urls():
                 continue
             if re.fullmatch(r"google[0-9a-f]+\.html", name):  # GSC verification file
                 continue
+            if re.fullmatch(r"yandex_[0-9a-f]+\.html", name):  # Yandex verification file
+                continue
             full = os.path.join(dirpath, name)
             rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
             if name == "index.html":
