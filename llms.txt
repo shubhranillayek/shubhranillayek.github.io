@@ -5,6 +5,8 @@
 ## About
 
 - [Portfolio home](https://shubhranillayek.github.io/): Profile, selected projects, FAQ and contact details.
+- [About](https://shubhranillayek.github.io/about/): Who Shubhranil Layek is, what he builds, open-source proof (13 merged pull requests, 26 public repositories) and his toolbox.
+- [Contact](https://shubhranillayek.github.io/contact/): How to reach Shubhranil Layek for freelance projects — email subhralayek7@gmail.com is fastest.
 - [Blog](https://shubhranillayek.github.io/blog/): Project walkthroughs and development notes by Shubhranil Layek.
 - GitHub: [@shubhranillayek](https://github.com/shubhranillayek)
 - Instagram: [@nil.pyc](https://www.instagram.com/nil.pyc/)
