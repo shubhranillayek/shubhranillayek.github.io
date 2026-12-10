@@ -5,7 +5,7 @@
 ## About
 
 - [Portfolio home](https://shubhranillayek.github.io/): Profile, selected projects, FAQ and contact details.
-- [About](https://shubhranillayek.github.io/about/): Who Shubhranil Layek is, what he builds, open-source proof (13 merged pull requests, 26 public repositories) and his toolbox.
+- [About](https://shubhranillayek.github.io/about/): Who Shubhranil Layek is, what he builds, open-source proof (15 merged pull requests, 26 public repositories) and his toolbox.
 - [Contact](https://shubhranillayek.github.io/contact/): How to reach Shubhranil Layek for freelance projects — email subhralayek7@gmail.com is fastest.
 - [Blog](https://shubhranillayek.github.io/blog/): Project walkthroughs and development notes by Shubhranil Layek.
 - GitHub: [@shubhranillayek](https://github.com/shubhranillayek)
@@ -52,7 +52,7 @@
 
 - [What Is a Keylogger? How to Protect Yourself](https://shubhranillayek.github.io/blog/what-is-a-keylogger-how-to-protect-yourself/): What a keylogger is, how it steals passwords, the warning signs, and how to detect, remove and protect against one.
 - [Build Your First AI Agent in Python (No API Key)](https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/): A first AI agent in plain Python — a goal, three tools and one simple loop, with full code and no API key needed.
-- [How I Learned Python by Building Bots](https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/): A final-year BCA student from Durgapur on learning Python by building Telegram bots, automation tools and AI agents, and 13 merged open-source pull requests.
+- [How I Learned Python by Building Bots](https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/): A final-year BCA student from Durgapur on learning Python by building Telegram bots, automation tools and AI agents, and 15 merged open-source pull requests.
 - [Amazon & Flipkart Price Tracker Telegram Bot](https://shubhranillayek.github.io/blog/price-tracker-bot-amazon-flipkart-telegram/): An Amazon and Flipkart price tracker in one Python Telegram bot — price history, fake sale discounts and price-drop alerts.
 - [WhatsApp Alert When Someone Fills Your Form (n8n)](https://shubhranillayek.github.io/blog/whatsapp-alert-google-form-n8n/): Connect a form to WhatsApp with n8n so every enquiry lands on your phone as an alert. No code needed.
 - [Telegram Chatbot with Google Gemini in n8n: Guide](https://shubhranillayek.github.io/blog/how-to-build-a-telegram-chatbot-with-google-ai-studio/): Step-by-step tutorial on building a Telegram chatbot with Google AI Studio (Gemini) in n8n, with a ready-made workflow and no coding.
