@@ -1,0 +1,42 @@
+name: IndexNow submit
+
+# Pings IndexNow (Bing, Yandex and partners) with every sitemap URL
+# after each push to main, so new/changed pages get crawled faster.
+# Google does not use IndexNow.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          python3 - <<'EOF'
+          import json, re, urllib.request
+          key = "27310c760a32022d34382fd352d37570"
+          sitemap = open("sitemap.xml", encoding="utf-8").read()
+          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          payload = {
+              "host": "shubhranillayek.github.io",
+              "key": key,
+              "keyLocation": f"https://shubhranillayek.github.io/{key}.txt",
+              "urlList": urls,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  print(f"IndexNow: {resp.status} for {len(urls)} URLs")
+          except Exception as e:
+              print(f"IndexNow submit failed (non-fatal): {e}")
+          EOF
