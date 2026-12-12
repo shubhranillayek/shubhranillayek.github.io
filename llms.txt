@@ -8,6 +8,8 @@
 - [About](https://shubhranillayek.github.io/about/): Who Shubhranil Layek is, what he builds, open-source proof (15 merged pull requests, 26 public repositories) and his toolbox.
 - [Contact](https://shubhranillayek.github.io/contact/): How to reach Shubhranil Layek for freelance projects — email subhralayek7@gmail.com is fastest.
 - [Blog](https://shubhranillayek.github.io/blog/): Project walkthroughs and development notes by Shubhranil Layek.
+- [Privacy Policy](https://shubhranillayek.github.io/privacy-policy/): Analytics and Google AdSense advertising cookies, third-party cookies and opt-out options.
+- [Terms of Use](https://shubhranillayek.github.io/terms/): Terms for using this site and its content, including the tutorial disclaimer.
 - GitHub: [@shubhranillayek](https://github.com/shubhranillayek)
 - Instagram: [@nil.pyc](https://www.instagram.com/nil.pyc/)
 - Email: subhralayek7@gmail.com
