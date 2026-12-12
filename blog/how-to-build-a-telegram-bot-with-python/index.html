@@ -394,6 +394,7 @@ Restart=always
 [Install]
 WantedBy=multi-user.target</code></pre>
 <p>Then start it with <code>sudo systemctl enable --now faq-bot</code>. Whichever way you run it, run only one copy at a time: two scripts polling with the same token make Telegram reject the second one with a conflict error.</p>
+<p>Before you pay for a server, read my newer guide on <a href="https://shubhranillayek.github.io/blog/keep-telegram-bot-online-24x7-free/">how to keep a Telegram bot online 24x7 for free</a> — it covers the free webhook and always-on options, and why polling and webhook behave so differently on free hosting.</p>
 <h2>Stuck? Beginner Mistakes and Fixes</h2>
 <p>Almost every beginner hits one of these. Find the problem you are seeing — the fix is usually one line.</p>
 <ul>
