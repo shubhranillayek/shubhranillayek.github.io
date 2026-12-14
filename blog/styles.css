@@ -119,3 +119,31 @@ p{margin-top:0}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.theming,html.theming *,html.theming *::before,html.theming *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease!important}
 @media(prefers-reduced-motion:reduce){.theme-switch .ts-knob,.theme-switch svg{transition:none}}
+
+/* Share buttons */
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.share-top{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:1.4rem 0 1.8rem}
+.share-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid;border-radius:999px;background:transparent;font-family:inherit;font-size:.88rem;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s ease}
+.share-btn svg{width:15px;height:15px;fill:currentColor;flex:none}
+.share-btn:focus-visible{outline:3px solid var(--clay-dark);outline-offset:3px}
+.share-whatsapp{color:#128c4a;border-color:#9fd8b4}
+.share-whatsapp:hover{background:#e7f6ec;color:#128c4a}
+.share-telegram{color:#1b8ac2;border-color:#a8d8f0}
+.share-telegram:hover{background:#e8f4fb;color:#1b8ac2}
+.share-x{color:var(--ink);border-color:var(--line-strong)}
+.share-x:hover{background:var(--panel);color:var(--ink)}
+.share-linkedin{color:#0a66c2;border-color:#a9c8e8}
+.share-linkedin:hover{background:#eaf2fa;color:#0a66c2}
+.share-copy{color:var(--clay-dark);border-color:#eec9bb}
+.share-copy:hover{background:var(--panel);color:var(--clay-dark)}
+.share-panel{margin:3rem 0 0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.share-panel>p{font-family:Georgia,"Times New Roman",serif;font-size:1.1rem;margin:0 0 16px}
+:root[data-theme="dark"] .share-whatsapp{color:#5fd68a;border-color:#2f5d40}
+:root[data-theme="dark"] .share-whatsapp:hover{background:rgba(37,211,102,.12);color:#5fd68a}
+:root[data-theme="dark"] .share-telegram{color:#56b8e8;border-color:#2c4d63}
+:root[data-theme="dark"] .share-telegram:hover{background:rgba(38,165,228,.12);color:#56b8e8}
+:root[data-theme="dark"] .share-linkedin{color:#6aa9e0;border-color:#33506e}
+:root[data-theme="dark"] .share-linkedin:hover{background:rgba(10,102,194,.15);color:#6aa9e0}
+:root[data-theme="dark"] .share-copy{border-color:#6e4536}
+@media(prefers-reduced-motion:reduce){.share-btn{transition:none}}
