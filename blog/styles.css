@@ -147,3 +147,10 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 :root[data-theme="dark"] .share-linkedin:hover{background:rgba(10,102,194,.15);color:#6aa9e0}
 :root[data-theme="dark"] .share-copy{border-color:#6e4536}
 @media(prefers-reduced-motion:reduce){.share-btn{transition:none}}
+
+/* Related posts (end of each blog post) */
+.related-posts{margin:3rem 0 0;padding:24px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:0 14px 14px 0}
+.post .related-posts h2{font-size:1.35rem;margin:0 0 14px}
+.related-posts ul{margin:0;padding-left:1.25rem}
+.related-posts li{margin-bottom:.6rem;line-height:1.65}
+.related-posts li:last-child{margin-bottom:0}
