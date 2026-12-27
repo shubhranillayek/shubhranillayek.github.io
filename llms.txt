@@ -53,6 +53,7 @@
 
 ## Blog posts
 
+- [I Built a QR Ordering App for a Chai Stall, and the Demo Broke](https://shubhranillayek.github.io/blog/qr-ordering-app-chai-stall-demo-broke/): I built a QR ordering app for a small chai stall in West Bengal. The demo broke in front of the owner. Here is what failed and what I fixed that night.
 - [Why I Built BillDesk: Billing Software for Small Shops in India](https://shubhranillayek.github.io/blog/why-i-built-billing-software-small-shops-billdesk/): I built BillDesk, simple billing software for small shops in India, after watching owners fight handwritten bills and stock notebooks. Here is the story.
 - [WhatsApp Automation for Small Shops in India: Real Cost and n8n Setup](https://shubhranillayek.github.io/blog/whatsapp-automation-small-shops-india-cost/): WhatsApp automation for small shops in India, explained without the sales talk: real per-message cost, the 24-hour rule, and 5 n8n workflows that help.
 - [How to Keep a Telegram Bot Online 24x7 for Free (Python Guide)](https://shubhranillayek.github.io/blog/keep-telegram-bot-online-24x7-free/): Your Telegram bot stops when you close your laptop. Here is how to keep a Python Telegram bot online 24x7 for free, polling vs webhook explained simply.
