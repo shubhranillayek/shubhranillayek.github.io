@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillDesk — Restaurant &amp; Cafe Billing</title>
+<meta name="description" content="BillDesk by Shubhranil Layek: simple billing software for small shops, cafes and restaurants in India, with GST billing, inventory and printable receipts.">
+<link rel="canonical" href="https://shubhranillayek.github.io/billdesk/">
+<link rel="alternate" type="application/rss+xml" title="Shubhranil Layek — Blog RSS Feed" href="https://shubhranillayek.github.io/feed.xml">
+
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         margin: 0; background: #f6f6f4; color: #222; }
+  header { background: #1f1e1b; color: #f5f0e8; padding: 12px 16px;
+           display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  header .brand { font-weight: 700; font-size: 18px; margin-right: auto; }
+  header button.tab { background: none; color: #f5f0e8; border: 1px solid #55524b;
+             border-radius: 20px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+  header button.tab.active { background: #c96f4a; border-color: #c96f4a; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #e3e0d8; border-radius: 10px;
+          padding: 16px; margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
+  td.num, th.num { text-align: right; }
+  input, textarea { padding: 8px; border: 1px solid #ccc; border-radius: 6px;
+                    font-size: 14px; font-family: inherit; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; }
+  input.qty { width: 52px; text-align: center; padding: 8px 2px; }
+  .stepper { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .step-btn { width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+              border: 1px solid #c96f4a; background: #fff; color: #c96f4a;
+              font-size: 22px; line-height: 1; cursor: pointer; padding: 0;
+              touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .step-btn.plus { background: #c96f4a; color: #fff; }
+  .step-btn:active { transform: scale(0.94); }
+  .step-btn:disabled { opacity: 0.35; cursor: default; }
+  .btn { background: #c96f4a; color: #fff; border: 0; border-radius: 6px;
+         padding: 9px 16px; font-size: 14px; cursor: pointer; }
+  .btn.small { padding: 5px 10px; font-size: 13px; }
+  .btn.grey { background: #6b675e; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .field label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; }
+  .field.grow { flex: 1 1 200px; }
+  .field.grow input { width: 100%; }
+  .total-line { display: flex; justify-content: space-between; font-size: 15px; padding: 4px 0; }
+  .grand { font-weight: 700; font-size: 18px; border-top: 2px solid #222; margin-top: 6px; padding-top: 8px; }
+  .muted { color: #777; font-size: 13px; }
+  .stock-out { color: #b3261e; font-weight: 700; }
+  .receipt { max-width: 380px; margin: 0 auto; background: #fff; padding: 20px;
+             border: 1px solid #ddd; font-family: "Courier New", monospace; }
+  .receipt h1 { text-align: center; margin-bottom: 2px; }
+  .receipt .center { text-align: center; }
+  .receipt .logo { display: block; max-width: 140px; max-height: 80px; margin: 0 auto 8px; }
+  .receipt hr { border: 0; border-top: 1px dashed #999; }
+  .receipt table { font-size: 13px; }
+  .receipt th, .receipt td { border-bottom: 0; padding: 3px 2px; }
+  .hidden { display: none; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stat { flex: 1 1 220px; background: #faf8f4; border: 1px solid #e3e0d8;
+          border-radius: 10px; padding: 16px; }
+  .stat .label { font-size: 13px; color: #777; }
+  .stat .value { font-size: 28px; font-weight: 700; margin: 4px 0; }
+  .customer { border: 1px solid #e3e0d8; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  .customer-head { width: 100%; background: #faf8f4; border: 0; padding: 12px 14px;
+                   display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline;
+                   text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .customer-head .cname { font-weight: 700; font-size: 16px; margin-right: auto; }
+  .customer-detail { padding: 6px 14px 12px; }
+  .biz-logo-preview { max-width: 160px; max-height: 90px; display: block; margin-top: 8px; }
+  .banner { border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; }
+  .banner.warn { background: #fff4e0; border: 1px solid #e0a83c; }
+  .banner.error { background: #fdecea; border: 1px solid #b3261e; }
+  .cancelled-badge { color: #b3261e; font-weight: 700; }
+  tr.cancelled td { color: #999; text-decoration: line-through; }
+  tr.cancelled td .cancelled-badge, tr.cancelled td button { text-decoration: none; }
+  .receipt .cancelled-stamp { text-align: center; color: #b3261e; font-weight: 700;
+                              font-size: 20px; border: 2px solid #b3261e; padding: 4px; }
+  @page { size: 80mm auto; margin: 4mm; }
+  @media print {
+    header, .no-print, .screen-only, .banner { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; max-width: none; }
+    /* Only the receipt prints — everything else is hidden. */
+    body * { visibility: hidden; }
+    .receipt, .receipt * { visibility: visible; }
+    .receipt { position: absolute; top: 0; left: 0; width: 72mm; max-width: 72mm;
+               border: 0; padding: 0; margin: 0; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="no-print">
+  <span class="brand" id="brand">BillDesk</span>
+  <button class="tab active" data-view="bill">New Bill</button>
+  <button class="tab" data-view="items">Inventory</button>
+  <button class="tab" data-view="customers">Customers</button>
+  <button class="tab" data-view="sales">Sales</button>
+  <button class="tab" data-view="history">Bill History</button>
+  <button class="tab" data-view="business">Business</button>
+</header>
+<main>
+  <div id="data-warning" class="banner error hidden" role="alert"></div>
+  <div id="backup-reminder" class="banner warn hidden">
+    <span id="backup-reminder-text"></span>
+    <button class="btn small" id="backup-reminder-btn" type="button" style="margin-left:10px">Export Backup Now</button>
+  </div>
+
+  <!-- NEW BILL -->
+  <section id="view-bill">
+    <div class="card screen-only">
+      <h1>New Bill</h1>
+      <div class="row" style="margin-bottom:14px">
+        <div class="field grow"><label>Customer Name (optional)</label>
+          <input type="text" id="customer-name" placeholder="Customer name"></div>
+        <div class="field grow"><label>Customer Phone (optional)</label>
+          <input type="tel" id="customer-phone" placeholder="Phone number"></div>
+      </div>
+      <p class="muted" id="no-items" style="display:none">No items yet. Add items in the Inventory tab first.</p>
+      <div class="table-wrap">
+        <table id="bill-table">
+          <thead><tr><th>Item</th><th>Category</th><th class="num">Price (₹)</th><th class="num">Qty</th><th class="num">Amount (₹)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <div class="field"><label>Discount %</label>
+          <input type="number" id="discount" min="0" max="100" step="0.5" value="0" style="width:100px"></div>
+      </div>
+      <div style="max-width:340px; margin-left:auto; margin-top:10px">
+        <div class="total-line"><span>Subtotal</span><span id="t-sub">₹0.00</span></div>
+        <div class="total-line"><span>Discount</span><span id="t-disc">− ₹0.00</span></div>
+        <div class="total-line"><span>CGST (2.5%)</span><span id="t-cgst">₹0.00</span></div>
+        <div class="total-line"><span>SGST (2.5%)</span><span id="t-sgst">₹0.00</span></div>
+        <div class="total-line grand"><span>Grand Total</span><span id="t-grand">₹0.00</span></div>
+      </div>
+      <div style="margin-top:14px; text-align:right">
+        <button class="btn" id="create-bill">Create Bill &amp; Print</button>
+      </div>
+    </div>
+    <div id="receipt-wrap" class="hidden"></div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section id="view-items" class="hidden">
+    <div class="card">
+      <h1 id="item-form-title">Add Item</h1>
+      <form id="item-form" class="row">
+        <input type="hidden" id="item-id">
+        <div class="field"><label>Name</label><input type="text" id="item-name" required></div>
+        <div class="field"><label>Category</label><input type="text" id="item-category" placeholder="General"></div>
+        <div class="field"><label>Price (₹)</label><input type="number" id="item-price" required min="0.01" step="0.01" style="width:110px"></div>
+        <div class="field"><label>Stock Qty (blank = not tracked)</label>
+          <input type="number" id="item-stock" min="0" step="1" placeholder="Unlimited" style="width:150px"></div>
+        <button class="btn" type="submit">Save Item</button>
+        <button class="btn grey hidden" type="button" id="item-cancel">Cancel</button>
+      </form>
+      <p class="muted">Leave stock blank for services or unlimited items. Tracked stock goes down automatically when a bill is created.</p>
+    </div>
+    <div class="card">
+      <h1>Inventory</h1>
+      <div class="table-wrap">
+        <table id="items-table">
+          <thead><tr><th>Item</th><th>Category</th><th class="num">Price (₹)</th><th class="num">Stock</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted" id="items-empty">No items yet.</p>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="view-customers" class="hidden">
+    <div class="card">
+      <h1>Customers</h1>
+      <p class="muted">Tap a customer to see their previous purchases.</p>
+      <div id="customers-list"></div>
+      <p class="muted" id="customers-empty" style="display:none">No bills yet. Customers will appear here after the first bill.</p>
+    </div>
+    <div id="customers-receipt" class="hidden"></div>
+  </section>
+
+  <!-- SALES -->
+  <section id="view-sales" class="hidden">
+    <div class="card">
+      <h1>Total Sales</h1>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Today's Sales</div>
+          <div class="value" id="sales-today">₹0.00</div>
+          <div class="muted" id="sales-today-count">0 bills</div>
+        </div>
+        <div class="stat">
+          <div class="label">Overall Sales</div>
+          <div class="value" id="sales-overall">₹0.00</div>
+          <div class="muted" id="sales-overall-count">0 bills</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Last 7 Days</h2>
+      <div class="table-wrap">
+        <table id="sales-table">
+          <thead><tr><th>Date</th><th class="num">Bills</th><th class="num">Total (₹)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="hidden">
+    <div class="card screen-only">
+      <h1>Bill History</h1>
+      <div class="row" style="margin-bottom:12px">
+        <div class="field"><label>Date</label><input type="date" id="hist-date"></div>
+        <button class="btn small" id="hist-view">View</button>
+      </div>
+      <p><strong id="hist-total"></strong> <span class="muted" id="hist-count"></span></p>
+      <div class="table-wrap">
+        <table id="hist-table">
+          <thead><tr><th>Bill No</th><th>Time</th><th>Customer</th><th class="num">Subtotal</th><th class="num">GST</th><th class="num">Grand Total</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted" id="hist-empty" style="display:none">No bills on this date.</p>
+    </div>
+    <div id="hist-receipt" class="hidden"></div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section id="view-business" class="hidden">
+    <div class="card">
+      <h1>Business Profile</h1>
+      <p class="muted">These details show on the printed receipt. Only the business name is required.</p>
+      <form id="business-form">
+        <div class="field" style="margin-bottom:12px"><label>Business Name *</label>
+          <input type="text" id="biz-name" required placeholder="My Restaurant" style="width:100%"></div>
+        <div class="field" style="margin-bottom:12px"><label>Address (optional)</label>
+          <textarea id="biz-address" placeholder="Shop address"></textarea></div>
+        <div class="row" style="margin-bottom:12px">
+          <div class="field grow"><label>Phone (optional)</label>
+            <input type="tel" id="biz-phone" placeholder="Phone number"></div>
+          <div class="field grow"><label>GSTIN (optional)</label>
+            <input type="text" id="biz-gstin" placeholder="GSTIN"></div>
+        </div>
+        <div class="field" style="margin-bottom:12px"><label>Logo (optional, image up to 300 KB)</label>
+          <input type="file" id="biz-logo-file" accept="image/*">
+          <img id="biz-logo-preview" class="biz-logo-preview hidden" alt="Business logo">
+          <div style="margin-top:8px">
+            <button class="btn small grey hidden" type="button" id="biz-logo-remove">Remove Logo</button>
+          </div>
+        </div>
+        <button class="btn" type="submit">Save Business Profile</button>
+        <span class="muted" id="biz-status" style="margin-left:10px"></span>
+      </form>
+    </div>
+    <div class="card">
+      <h1>Backup</h1>
+      <p class="muted">Your data lives only in this browser. Export a backup file regularly and keep it somewhere safe. Importing a backup replaces all current items, bills and business details.</p>
+      <p id="last-backup" class="muted">Last backup: never</p>
+      <div class="row">
+        <button class="btn" id="export-backup" type="button">Export Backup (JSON)</button>
+        <button class="btn grey" id="import-backup-btn" type="button">Import Backup</button>
+        <input type="file" id="import-backup-file" accept="application/json,.json" class="hidden">
+      </div>
+    </div>
+  </section>
+
+  <p class="muted no-print" style="text-align:center">Browser demo — data stays in this browser (localStorage). For a shared, backed-up setup, run the Flask version from the GitHub repo.</p>
+</main>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------------------
+// Config
+// ---------------------------------------------------------------------------
+const DEFAULT_BUSINESS_NAME = "My Restaurant";
+const GST_RATE = 5.0; // total GST %, split equally into CGST + SGST
+const MAX_LOGO_BYTES = 300 * 1024;
+
+// ---------------------------------------------------------------------------
+// Storage (localStorage) — keys unchanged, old saved data keeps working
+// ---------------------------------------------------------------------------
+const KEYS = {
+  items: "billdesk_items", bills: "billdesk_bills", business: "billdesk_business",
+  seq: "billdesk_bill_seq", lastBackup: "billdesk_last_backup",
+  corrupt: "billdesk_corrupt_backup"
+};
+const dataWarnings = [];
+function preserveCorrupt(key, raw, reason) {
+  // Keep the original bytes so nothing is silently lost, then warn the user.
+  try {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEYS.corrupt)) || {}; } catch { saved = {}; }
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
+    saved[key] = { at: new Date().toISOString(), reason, raw };
+    localStorage.setItem(KEYS.corrupt, JSON.stringify(saved));
+  } catch { /* storage may be full; the warning below still shows */ }
+  const warning = key + ": " + reason;
+  if (!dataWarnings.includes(warning)) dataWarnings.push(warning);
+}
+const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
+function cleanItem(it, i) {
+  if (!isObj(it) || typeof it.name !== "string" || !it.name.trim()) return null;
+  const price = Number(it.price);
+  if (!Number.isFinite(price) || price < 0) return null;
+  let stock = null;
+  if (it.stock !== null && it.stock !== undefined && it.stock !== "") {
+    stock = Number(it.stock);
+    if (!Number.isFinite(stock) || stock < 0) return null;
+    stock = Math.floor(stock);
+  }
+  return { ...it, id: (it.id === undefined || it.id === null || it.id === "") ? "legacy-" + i : it.id,
+           name: it.name.trim(),
+           category: (typeof it.category === "string" && it.category.trim()) || "General",
+           price, stock };
+}
+function cleanBill(b) {
+  if (!isObj(b) || !Array.isArray(b.lines)) return null;
+  const lines = [];
+  for (const l of b.lines) {
+    if (!isObj(l) || typeof l.name !== "string") return null;
+    const price = Number(l.price), qty = Number(l.qty);
+    if (!Number.isFinite(price) || price < 0 || !Number.isFinite(qty) || qty <= 0) return null;
+    const line = { ...l, price, qty, amount: Number.isFinite(Number(l.amount)) ? Number(l.amount) : price * qty };
+    // How much stock this line actually took (less than qty on a confirmed
+    // oversell). Absent on old bills, which deducted the full qty.
+    if (l.stockDeducted !== undefined && l.stockDeducted !== null) {
+      const deducted = Number(l.stockDeducted);
+      if (Number.isFinite(deducted) && deducted >= 0) line.stockDeducted = Math.min(deducted, qty);
+      else delete line.stockDeducted;
+    }
+    lines.push(line);
+  }
+  const num = v => Number.isFinite(Number(v)) ? Number(v) : 0;
+  return { ...b, billNo: String(b.billNo ?? ""), date: String(b.date ?? ""),
+           business: isObj(b.business) ? cleanBusiness(b.business) : undefined,
+           createdAt: String(b.createdAt ?? ""), lines,
+           customerName: String(b.customerName ?? ""), customerPhone: String(b.customerPhone ?? ""),
+           discountPct: num(b.discountPct), subtotal: num(b.subtotal),
+           discountAmt: num(b.discountAmt), taxable: num(b.taxable),
+           cgst: num(b.cgst), sgst: num(b.sgst), grandTotal: num(b.grandTotal),
+           cancelled: b.cancelled === true };
+}
+function cleanBusiness(b) {
+  if (!isObj(b)) return null;
+  const str = v => typeof v === "string" ? v : "";
+  return { ...b, name: str(b.name), address: str(b.address), phone: str(b.phone),
+           gstin: str(b.gstin),
+           logo: (typeof b.logo === "string" && b.logo.startsWith("data:image/")) ? b.logo : "" };
+}
+// Validate a parsed items/bills/business value. Returns {value, dropped} or null if unusable.
+function validateCollection(kind, parsed) {
+  if (kind === "business") {
+    const v = cleanBusiness(parsed);
+    return v ? { value: v, dropped: 0 } : null;
+  }
+  if (!Array.isArray(parsed)) return null;
+  const clean = kind === "items" ? cleanItem : cleanBill;
+  const value = [], total = parsed.length;
+  parsed.forEach((entry, i) => { const c = clean(entry, i); if (c) value.push(c); });
+  return { value, dropped: total - value.length };
+}
+function loadKey(kind) {
+  const fallback = kind === "business" ? {} : [];
+  let raw = null;
+  try { raw = localStorage.getItem(KEYS[kind]); } catch { return fallback; }
+  if (raw === null || raw === "") return fallback;
+  let parsed;
+  try { parsed = JSON.parse(raw); }
+  catch { preserveCorrupt(KEYS[kind], raw, "saved data could not be read (corrupt JSON)"); return fallback; }
+  if (parsed === null) return fallback;
+  const checked = validateCollection(kind, parsed);
+  if (!checked) {
+    preserveCorrupt(KEYS[kind], raw, "saved data had an unexpected format");
+    return fallback;
+  }
+  if (checked.dropped > 0) {
+    preserveCorrupt(KEYS[kind], raw,
+      checked.dropped + " damaged record(s) were skipped; the rest loaded normally");
+  }
+  return checked.value;
+}
+let items = loadKey("items");
+let bills = loadKey("bills");
+let business = loadKey("business");
+// Re-read the freshest saved data (another tab may have changed it) before
+// every change, so tabs never overwrite each other's work.
+function reloadState() {
+  items = loadKey("items");
+  bills = loadKey("bills");
+  business = loadKey("business");
+  showDataWarnings();
+}
+function showDataWarnings() {
+  const el = document.getElementById("data-warning");
+  if (!el) return;
+  if (dataWarnings.length) {
+    el.textContent = "Warning: some saved data was damaged and could not be loaded (" +
+      dataWarnings.join("; ") + "). The original data was preserved in this browser " +
+      "under \"" + KEYS.corrupt + "\" and was NOT deleted. Everything else loaded normally. " +
+      "If bills or items are missing, import your last backup from the Business tab.";
+    el.classList.remove("hidden");
+  }
+}
+// Save one or more keys; on failure roll back to the previous values and throw.
+function saveKeys(entries) {
+  const previous = {};
+  for (const key of Object.keys(entries)) {
+    try { previous[key] = localStorage.getItem(key); } catch { previous[key] = null; }
+  }
+  try {
+    for (const [key, val] of Object.entries(entries)) {
+      localStorage.setItem(key, typeof val === "string" ? val : JSON.stringify(val));
+    }
+  } catch (err) {
+    for (const [key, raw] of Object.entries(previous)) {
+      try {
+        if (raw === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, raw);
+      } catch { /* best effort rollback */ }
+    }
+    throw err;
+  }
+}
+function alertSaveFailed(what) {
+  alert("Could not save " + what + " — browser storage may be full. " +
+        "Export a backup from the Business tab, then free up space and try again. Nothing was changed.");
+}
+// Serialize bill creation/void/import across tabs where Web Locks exist.
+async function withBillLock(fn) {
+  if (navigator.locks && navigator.locks.request) {
+    return navigator.locks.request("billdesk-write", fn);
+  }
+  return fn();
+}
+// Persistent per-day bill sequence, stored separately from the bills so a
+// number is never reused — not across tabs, not after a bill is voided/deleted.
+function readSeqMap() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KEYS.seq));
+    return isObj(parsed) ? parsed : {};
+  } catch { return {}; }
+}
+function maxSeqInBills(date, billList) {
+  let max = 0;
+  for (const b of billList) {
+    if (b.date !== date) continue;
+    const m = /-(\d+)$/.exec(String(b.billNo || ""));
+    if (m) max = Math.max(max, parseInt(m[1], 10) || 0);
+  }
+  return max;
+}
+function allocateBillSeq(date) {
+  const map = readSeqMap();
+  const next = Math.max(Number(map[date]) || 0, maxSeqInBills(date, bills)) + 1;
+  map[date] = next;
+  saveKeys({ [KEYS.seq]: map }); // claim the number first; a failed bill burns it, never reuses it
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Helpers — same math as the Flask version
+// ---------------------------------------------------------------------------
+const r2 = n => Math.round(n * 100) / 100;
+const clampDiscount = pct => {
+  const n = Number(pct);
+  return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
+};
+function computeTotals(lines, discountPct) {
+  discountPct = clampDiscount(discountPct);
+  const subtotal = r2(lines.reduce((s, l) => s + l.price * l.qty, 0));
+  const discountAmt = r2(subtotal * discountPct / 100);
+  const taxable = r2(subtotal - discountAmt);
+  const gst = r2(taxable * GST_RATE / 100);
+  const cgst = r2(gst / 2);
+  const sgst = r2(gst - cgst); // cgst + sgst == gst exactly
+  return { subtotal, discountAmt, taxable, cgst, sgst, grandTotal: r2(taxable + gst) };
+}
+function todayIST() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // YYYY-MM-DD
+}
+function nowIST() {
+  const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+const fmt = n => "₹" + Number(n).toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isTracked = it => it.stock !== null && it.stock !== undefined && it.stock !== "" && !isNaN(Number(it.stock));
+
+// ---------------------------------------------------------------------------
+// Tabs
+// ---------------------------------------------------------------------------
+const VIEWS = ["bill", "items", "customers", "sales", "history", "business"];
+document.querySelectorAll("header .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("header .tab").forEach(b => b.classList.toggle("active", b === btn));
+    VIEWS.forEach(v =>
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== btn.dataset.view));
+    reloadState();
+    renderBrand();
+    if (btn.dataset.view === "history") renderHistory();
+    if (btn.dataset.view === "bill") renderBillTable(true);
+    if (btn.dataset.view === "items") renderItems();
+    if (btn.dataset.view === "customers") renderCustomers();
+    if (btn.dataset.view === "sales") renderSales();
+    if (btn.dataset.view === "business") loadBusinessForm();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Business profile
+// ---------------------------------------------------------------------------
+let pendingLogo = null; // data URL chosen in the form, not yet saved; "" means remove
+function businessName() {
+  return (business.name || "").trim() || DEFAULT_BUSINESS_NAME;
+}
+function renderBrand() {
+  document.getElementById("brand").textContent =
+    (business.name || "").trim() || "BillDesk";
+  document.title = businessName() + " — BillDesk";
+}
+function validLogo(logo) {
+  return typeof logo === "string" && logo.startsWith("data:image/");
+}
+function loadBusinessForm() {
+  document.getElementById("biz-name").value = business.name || "";
+  document.getElementById("biz-address").value = business.address || "";
+  document.getElementById("biz-phone").value = business.phone || "";
+  document.getElementById("biz-gstin").value = business.gstin || "";
+  document.getElementById("biz-logo-file").value = "";
+  document.getElementById("biz-status").textContent = "";
+  pendingLogo = null;
+  updateLogoPreview(validLogo(business.logo) ? business.logo : "");
+}
+function updateLogoPreview(src) {
+  const img = document.getElementById("biz-logo-preview");
+  const removeBtn = document.getElementById("biz-logo-remove");
+  if (src) {
+    img.src = src;
+    img.classList.remove("hidden");
+    removeBtn.classList.remove("hidden");
+  } else {
+    img.removeAttribute("src");
+    img.classList.add("hidden");
+    removeBtn.classList.add("hidden");
+  }
+}
+document.getElementById("biz-logo-file").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image file for the logo.");
+    e.target.value = "";
+    return;
+  }
+  if (file.size > MAX_LOGO_BYTES) {
+    alert("Logo is too large. Please choose an image under 300 KB.");
+    e.target.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingLogo = String(reader.result || "");
+    updateLogoPreview(pendingLogo);
+  };
+  reader.onerror = () => alert("Could not read that logo file.");
+  reader.readAsDataURL(file);
+});
+document.getElementById("biz-logo-remove").addEventListener("click", () => {
+  pendingLogo = "";
+  document.getElementById("biz-logo-file").value = "";
+  updateLogoPreview("");
+});
+document.getElementById("business-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("biz-name").value.trim();
+  if (!name) { alert("Business name is required."); return; }
+  reloadState();
+  const updated = {
+    name,
+    address: document.getElementById("biz-address").value.trim(),
+    phone: document.getElementById("biz-phone").value.trim(),
+    gstin: document.getElementById("biz-gstin").value.trim(),
+    logo: pendingLogo === null ? (validLogo(business.logo) ? business.logo : "") : pendingLogo
+  };
+  try {
+    saveKeys({ [KEYS.business]: updated });
+  } catch (err) {
+    alert("Could not save — browser storage may be full. Try a smaller logo.");
+    return;
+  }
+  business = updated;
+  pendingLogo = null;
+  renderBrand();
+  document.getElementById("biz-status").textContent = "Saved.";
+});
+
+// ---------------------------------------------------------------------------
+// Inventory items
+// ---------------------------------------------------------------------------
+function resetItemForm() {
+  document.getElementById("item-form").reset();
+  document.getElementById("item-id").value = "";
+  document.getElementById("item-form-title").textContent = "Add Item";
+  document.getElementById("item-cancel").classList.add("hidden");
+}
+function renderItems() {
+  const tbody = document.querySelector("#items-table tbody");
+  tbody.innerHTML = "";
+  document.getElementById("items-empty").style.display = items.length ? "none" : "";
+  items.forEach(it => {
+    const tr = document.createElement("tr");
+    const stockCell = isTracked(it)
+      ? (Number(it.stock) <= 0
+          ? `<span class="stock-out">0 (out of stock)</span>`
+          : esc(String(Number(it.stock))))
+      : `<span class="muted">Not tracked</span>`;
+    tr.innerHTML = `<td>${esc(it.name)}</td><td>${esc(it.category)}</td>
+      <td class="num">${Number(it.price).toFixed(2)}</td>
+      <td class="num">${stockCell}</td>
+      <td style="white-space:nowrap"></td>`;
+    const edit = document.createElement("button");
+    edit.className = "btn small grey"; edit.textContent = "Edit";
+    edit.addEventListener("click", () => {
+      document.getElementById("item-id").value = it.id;
+      document.getElementById("item-name").value = it.name;
+      document.getElementById("item-category").value = it.category;
+      document.getElementById("item-price").value = it.price;
+      document.getElementById("item-stock").value = isTracked(it) ? Number(it.stock) : "";
+      document.getElementById("item-form-title").textContent = "Edit Item";
+      document.getElementById("item-cancel").classList.remove("hidden");
+      document.getElementById("item-name").focus();
+    });
+    const del = document.createElement("button");
+    del.className = "btn small"; del.textContent = "Delete"; del.style.marginLeft = "6px";
+    del.addEventListener("click", () => {
+      if (confirm("Delete " + it.name + "?")) {
+        reloadState();
+        const remaining = items.filter(x => String(x.id) !== String(it.id));
+        try { saveKeys({ [KEYS.items]: remaining }); }
+        catch (err) { alertSaveFailed("the item deletion"); return; }
+        items = remaining;
+        resetItemForm();
+        renderItems(); renderBillTable();
+      }
+    });
+    tr.lastElementChild.append(edit, del);
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById("item-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = document.getElementById("item-id").value;
+  const stockRaw = document.getElementById("item-stock").value.trim();
+  const price = parseFloat(document.getElementById("item-price").value);
+  const data = {
+    name: document.getElementById("item-name").value.trim(),
+    category: document.getElementById("item-category").value.trim() || "General",
+    price,
+    stock: stockRaw === "" ? null : Number(stockRaw)
+  };
+  if (!data.name) { alert("Item name is required."); return; }
+  if (!Number.isFinite(price) || price <= 0) {
+    alert("Price must be more than ₹0. Please enter a valid price.");
+    document.getElementById("item-price").focus();
+    return;
+  }
+  if (data.stock !== null && (!Number.isFinite(data.stock) || data.stock < 0)) {
+    alert("Stock quantity must be 0 or more, or blank if stock is not tracked.");
+    document.getElementById("item-stock").focus();
+    return;
+  }
+  if (data.stock !== null) data.stock = Math.floor(data.stock);
+  reloadState();
+  const nextItems = items.map(x => ({ ...x }));
+  if (id) {
+    const existing = nextItems.find(x => String(x.id) === String(id));
+    if (!existing) { alert("That item no longer exists (it may have been deleted in another tab)."); renderItems(); renderBillTable(); return; }
+    Object.assign(existing, data);
+  } else {
+    nextItems.push({ id: Date.now(), ...data });
+  }
+  try { saveKeys({ [KEYS.items]: nextItems }); }
+  catch (err) { alertSaveFailed("the item"); return; }
+  items = nextItems;
+  resetItemForm();
+  renderItems(); renderBillTable();
+});
+document.getElementById("item-cancel").addEventListener("click", resetItemForm);
+
+// ---------------------------------------------------------------------------
+// New bill
+// ---------------------------------------------------------------------------
+// Items the user has already confirmed overselling on the bill being built.
+// Asked once per item per bill; cleared when the bill form resets (bill
+// created, quantities cleared). Untracked items are never in here.
+const oversellConfirmed = new Set();
+function oversellPrompt(it, qty) {
+  const stock = Number(it.stock);
+  return "Only " + stock + " in stock — inventory nahi hai for \"" + it.name + "\".\n" +
+    "You are adding " + qty + ", but only " + stock + " available in inventory.\n" +
+    "Do you still want to proceed?";
+}
+// True if qty may be used for this item: within stock, untracked, already
+// confirmed for this bill, or the user confirms the oversell now.
+function confirmOversell(it, qty) {
+  if (!it || !isTracked(it) || qty <= Number(it.stock)) return true;
+  if (oversellConfirmed.has(String(it.id))) return true;
+  if (confirm(oversellPrompt(it, qty))) {
+    oversellConfirmed.add(String(it.id));
+    return true;
+  }
+  return false;
+}
+function renderBillTable(preserveQty) {
+  if (!preserveQty) oversellConfirmed.clear();
+  const savedQty = {};
+  if (preserveQty) {
+    document.querySelectorAll("#bill-table .qty").forEach(q => { savedQty[q.dataset.id] = q.value; });
+  }
+  const tbody = document.querySelector("#bill-table tbody");
+  tbody.innerHTML = "";
+  document.getElementById("no-items").style.display = items.length ? "none" : "";
+  items.forEach(it => {
+    const tr = document.createElement("tr");
+    tr.dataset.price = it.price;
+    const stockNote = isTracked(it)
+      ? `<div class="muted">Stock: ${Number(it.stock)}</div>` : "";
+    tr.innerHTML = `<td>${esc(it.name)}${stockNote}</td><td>${esc(it.category)}</td>
+      <td class="num">${Number(it.price).toFixed(2)}</td>
+      <td class="num"><span class="stepper">
+        <button type="button" class="step-btn minus" data-delta="-1" aria-label="Decrease quantity">−</button>
+        <input class="qty" type="number" min="0" step="1" value="${esc(savedQty[it.id] ?? 0)}" data-id="${esc(it.id)}" aria-label="Quantity">
+        <button type="button" class="step-btn plus" data-delta="1" aria-label="Increase quantity">+</button>
+      </span></td>
+      <td class="num line-amt">0.00</td>`;
+    tbody.appendChild(tr);
+  });
+  recalc();
+}
+function qtyOf(tr) {
+  const qty = parseInt(tr.querySelector(".qty").value, 10);
+  return isNaN(qty) || qty < 0 ? 0 : qty;
+}
+function currentLines() {
+  const lines = [];
+  document.querySelectorAll("#bill-table tbody tr").forEach(tr => {
+    const qty = qtyOf(tr);
+    if (qty > 0) {
+      const it = items.find(x => String(x.id) === tr.querySelector(".qty").dataset.id);
+      if (it) lines.push({ id: it.id, name: it.name, price: it.price, qty, amount: r2(it.price * qty) });
+    }
+  });
+  return lines;
+}
+function recalc() {
+  document.querySelectorAll("#bill-table tbody tr").forEach(tr => {
+    const qty = qtyOf(tr);
+    tr.querySelector(".line-amt").textContent = (parseFloat(tr.dataset.price) * qty).toFixed(2);
+    tr.querySelector(".step-btn.minus").disabled = qty <= 0;
+  });
+  const disc = parseFloat(document.getElementById("discount").value) || 0;
+  const t = computeTotals(currentLines(), disc);
+  document.getElementById("t-sub").textContent = fmt(t.subtotal);
+  document.getElementById("t-disc").textContent = "− " + fmt(t.discountAmt);
+  document.getElementById("t-cgst").textContent = fmt(t.cgst);
+  document.getElementById("t-sgst").textContent = fmt(t.sgst);
+  document.getElementById("t-grand").textContent = fmt(t.grandTotal);
+}
+document.getElementById("bill-table").addEventListener("click", e => {
+  const btn = e.target.closest(".step-btn");
+  if (!btn) return;
+  const input = btn.closest("tr").querySelector(".qty");
+  const next = Math.max(0, (parseInt(input.value, 10) || 0) + Number(btn.dataset.delta));
+  if (Number(btn.dataset.delta) > 0) {
+    reloadState(); // freshest stock (another tab may have sold some)
+    const it = items.find(x => String(x.id) === String(input.dataset.id));
+    if (!confirmOversell(it, next)) {
+      input.value = Number(it.stock); // declined: quantity stays at stock level
+      recalc();
+      return;
+    }
+  }
+  input.value = next;
+  recalc();
+});
+document.getElementById("bill-table").addEventListener("input", e => {
+  if (e.target.classList.contains("qty")) {
+    const qty = parseInt(e.target.value, 10);
+    if (!isNaN(qty) && qty < 0) e.target.value = 0;
+    else if (!isNaN(qty) && qty > 0) {
+      reloadState(); // freshest stock (another tab may have sold some)
+      const it = items.find(x => String(x.id) === String(e.target.dataset.id));
+      if (!confirmOversell(it, qty)) e.target.value = Number(it.stock);
+    }
+  }
+  recalc();
+});
+document.getElementById("discount").addEventListener("input", recalc);
+
+function receiptHTML(bill) {
+  const rows = bill.lines.map(l =>
+    `<tr><td>${esc(l.name)}</td><td class="num">${l.qty}</td><td class="num">${Number(l.price).toFixed(2)}</td><td class="num">${Number(l.amount).toFixed(2)}</td></tr>`).join("");
+  const discRow = bill.discountAmt > 0
+    ? `<div class="total-line"><span>Discount (${bill.discountPct}%)</span><span>− ${fmt(bill.discountAmt)}</span></div>` : "";
+  // Reprints show the business details as they were when the bill was made
+  // (snapshot saved on the bill); old bills without a snapshot use the
+  // current profile. The logo is not snapshotted (size) — current one is used.
+  const biz = isObj(bill.business)
+    ? { ...bill.business, logo: validLogo(bill.business.logo) ? bill.business.logo : business.logo }
+    : business;
+  const bizName = (biz.name || "").trim() || DEFAULT_BUSINESS_NAME;
+  const logoRow = validLogo(biz.logo)
+    ? `<img class="logo" src="${esc(biz.logo)}" alt="">` : "";
+  const addressRow = (biz.address || "").trim()
+    ? `<p class="center muted" style="white-space:pre-line">${esc(biz.address.trim())}</p>` : "";
+  const phoneRow = (biz.phone || "").trim()
+    ? `<p class="center muted">Phone: ${esc(biz.phone.trim())}</p>` : "";
+  const gstinRow = (biz.gstin || "").trim()
+    ? `<p class="center muted">GSTIN: ${esc(biz.gstin.trim())}</p>` : "";
+  const customerBits = [bill.customerName, bill.customerPhone]
+    .map(s => (s || "").trim()).filter(Boolean);
+  const customerRow = customerBits.length
+    ? `<div class="total-line"><span>Customer</span><span>${esc(customerBits.join(" · "))}</span></div>` : "";
+  const cancelledRow = bill.cancelled
+    ? `<p class="cancelled-stamp">CANCELLED</p>` : "";
+  return `<div class="receipt">
+    ${cancelledRow}
+    ${logoRow}
+    <h1>${esc(bizName)}</h1>
+    ${addressRow}${phoneRow}${gstinRow}
+    <p class="center muted">Tax Invoice</p><hr>
+    <div class="total-line"><span>Bill No: ${esc(bill.billNo)}</span><span>${esc(bill.createdAt)}</span></div>
+    ${customerRow}<hr>
+    <table><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>${rows}</table><hr>
+    <div class="total-line"><span>Subtotal</span><span>${fmt(bill.subtotal)}</span></div>
+    ${discRow}
+    <div class="total-line"><span>CGST (${GST_RATE / 2}%)</span><span>${fmt(bill.cgst)}</span></div>
+    <div class="total-line"><span>SGST (${GST_RATE / 2}%)</span><span>${fmt(bill.sgst)}</span></div>
+    <div class="total-line grand"><span>Grand Total</span><span>${fmt(bill.grandTotal)}</span></div><hr>
+    <p class="center muted">Thank you! Visit again.</p></div>
+    <div class="no-print" style="text-align:center; margin-top:12px">
+      <button class="btn" onclick="window.print()">Print Bill</button>
+      <button class="btn grey" onclick="this.parentElement.parentElement.classList.add('hidden')">Close</button>
+    </div>`;
+}
+document.getElementById("create-bill").addEventListener("click", () => {
+  withBillLock(() => {
+    // Capture what the user typed, then re-read the freshest saved data so a
+    // second tab's bills/stock changes are never overwritten or duplicated.
+    const wanted = [];
+    document.querySelectorAll("#bill-table .qty").forEach(q => {
+      const qty = parseInt(q.value, 10);
+      if (Number.isFinite(qty) && qty > 0) wanted.push({ id: q.dataset.id, qty });
+    });
+    if (!wanted.length) { alert("Add at least one item quantity."); return; }
+    const discRaw = document.getElementById("discount").value.trim();
+    const disc = discRaw === "" ? 0 : Number(discRaw);
+    if (!Number.isFinite(disc) || disc < 0 || disc > 100) {
+      alert("Discount must be between 0% and 100%.");
+      document.getElementById("discount").focus();
+      return;
+    }
+    reloadState();
+    const lines = [];
+    for (const w of wanted) {
+      const it = items.find(x => String(x.id) === String(w.id));
+      if (!it) { alert("An item on this bill was deleted in another tab. The bill list has been refreshed — please check quantities and try again."); renderBillTable(); renderItems(); return; }
+      if (!Number.isFinite(Number(it.price)) || Number(it.price) <= 0) {
+        alert("\"" + it.name + "\" has an invalid price. Fix it in the Inventory tab first.");
+        return;
+      }
+      lines.push({ id: it.id, name: it.name, price: Number(it.price), qty: w.qty,
+                   amount: r2(Number(it.price) * w.qty) });
+    }
+    // Oversell is allowed after an explicit confirmation (asked once per
+    // item per bill — the plus button / qty entry usually asked already;
+    // this also covers stock that dropped in another tab since then).
+    const oversold = lines.filter(l => {
+      const it = items.find(x => String(x.id) === String(l.id));
+      return it && isTracked(it) && l.qty > Number(it.stock) &&
+        !oversellConfirmed.has(String(l.id));
+    });
+    if (oversold.length) {
+      const proceed = confirm(oversold.map(l => {
+        const it = items.find(x => String(x.id) === String(l.id));
+        return "Only " + Number(it.stock) + " in stock — inventory nahi hai for \"" +
+          l.name + "\" (bill asks for " + l.qty + ").";
+      }).join("\n") + "\nDo you still want to proceed?");
+      if (!proceed) {
+        // Declined: quantities drop back to stock level, no bill is created.
+        oversold.forEach(l => {
+          const it = items.find(x => String(x.id) === String(l.id));
+          const input = [...document.querySelectorAll("#bill-table .qty")]
+            .find(q => String(q.dataset.id) === String(l.id));
+          if (input) input.value = Number(it.stock);
+        });
+        recalc();
+        return;
+      }
+      oversold.forEach(l => oversellConfirmed.add(String(l.id)));
+    }
+    // Record what stock each line actually takes: on a confirmed oversell
+    // that is only what was there (stock clamps to 0, never negative), so a
+    // later void restores exactly that much — no invented inventory.
+    lines.forEach(l => {
+      const it = items.find(x => String(x.id) === String(l.id));
+      l.stockDeducted = (it && isTracked(it))
+        ? Math.min(l.qty, Math.max(0, Number(it.stock))) : 0;
+    });
+    const t = computeTotals(lines, disc);
+    const date = todayIST();
+    let seq;
+    try { seq = allocateBillSeq(date); }
+    catch (err) { alertSaveFailed("the bill"); return; }
+    const bill = {
+      billNo: date.replaceAll("-", "") + "-" + String(seq).padStart(3, "0"),
+      date, createdAt: nowIST(), lines,
+      customerName: document.getElementById("customer-name").value.trim(),
+      customerPhone: document.getElementById("customer-phone").value.trim(),
+      // Business snapshot so a later reprint is the exact same receipt
+      // (logo excluded — too large to copy onto every bill).
+      business: { name: businessName(), address: (business.address || "").trim(),
+                  phone: (business.phone || "").trim(), gstin: (business.gstin || "").trim() },
+      discountPct: disc, cancelled: false, ...t
+    };
+    const nextItems = items.map(x => ({ ...x }));
+    let stockChanged = false;
+    lines.forEach(l => {
+      const it = nextItems.find(x => String(x.id) === String(l.id));
+      if (it && isTracked(it)) {
+        it.stock = Math.max(0, Number(it.stock) - l.qty); // clamp, never negative
+        stockChanged = true;
+      }
+    });
+    const nextBills = [...bills, bill];
+    try {
+      const entries = { [KEYS.bills]: nextBills };
+      if (stockChanged) entries[KEYS.items] = nextItems;
+      saveKeys(entries);
+    } catch (err) { alertSaveFailed("the bill"); return; }
+    items = nextItems;
+    bills = nextBills;
+    // Receipt is shown only after the bill has actually been saved.
+    const wrap = document.getElementById("receipt-wrap");
+    wrap.innerHTML = receiptHTML(bill);
+    wrap.classList.remove("hidden");
+    document.getElementById("customer-name").value = "";
+    document.getElementById("customer-phone").value = "";
+    document.getElementById("discount").value = 0;
+    renderBillTable(); // resets quantities and refreshes stock notes
+    renderItems();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Reprint — show/print an existing bill's exact receipt. Read-only: never
+// creates a bill, changes totals, or touches stock. Cancelled bills keep
+// their CANCELLED stamp (receiptHTML adds it).
+// ---------------------------------------------------------------------------
+function showBillReceipt(billNo, wrapId, print) {
+  reloadState(); // freshest copy (e.g. voided in another tab since rendering)
+  const bill = bills.find(b => b.billNo === billNo);
+  if (!bill) { alert("That bill no longer exists."); return false; }
+  const wrap = document.getElementById(wrapId);
+  wrap.innerHTML = receiptHTML(bill);
+  wrap.classList.remove("hidden");
+  if (print) window.print();
+  else wrap.scrollIntoView({ behavior: "smooth" });
+  return true;
+}
+function printBill(billNo, wrapId) {
+  return showBillReceipt(billNo, wrapId || "hist-receipt", true);
+}
+
+// ---------------------------------------------------------------------------
+// Customers — grouped by phone, falling back to name, else Walk-in
+// ---------------------------------------------------------------------------
+function customerGroups() {
+  const groups = new Map();
+  bills.forEach(b => {
+    const phone = (b.customerPhone || "").trim();
+    const name = (b.customerName || "").trim();
+    let key, label;
+    if (phone) {
+      key = "phone:" + phone.replace(/[\s-]/g, "");
+      label = name || phone;
+    } else if (name) {
+      key = "name:" + name.toLowerCase();
+      label = name;
+    } else {
+      key = "walk-in";
+      label = "Walk-in (no customer)";
+    }
+    if (!groups.has(key)) {
+      groups.set(key, { key, label, phone, bills: [], activeBills: 0, total: 0, lastVisit: "" });
+    }
+    const g = groups.get(key);
+    if (name && g.label === g.phone) g.label = name;
+    if (phone && !g.phone) g.phone = phone;
+    g.bills.push(b);
+    if (!b.cancelled) {
+      g.activeBills += 1;
+      g.total = r2(g.total + (Number(b.grandTotal) || 0));
+      const when = b.createdAt || b.date || "";
+      if (when > g.lastVisit) g.lastVisit = when;
+    }
+  });
+  return [...groups.values()].sort((a, b) => {
+    if (a.key === "walk-in") return 1;
+    if (b.key === "walk-in") return -1;
+    return b.lastVisit.localeCompare(a.lastVisit);
+  });
+}
+function renderCustomers() {
+  const list = document.getElementById("customers-list");
+  list.innerHTML = "";
+  const groups = customerGroups();
+  document.getElementById("customers-empty").style.display = groups.length ? "none" : "";
+  groups.forEach(g => {
+    const box = document.createElement("div");
+    box.className = "customer";
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "customer-head";
+    head.innerHTML =
+      `<span class="cname">${esc(g.label)}</span>` +
+      (g.phone && g.label !== g.phone ? `<span class="muted">${esc(g.phone)}</span>` : "") +
+      `<span>Total spent: <strong>${fmt(g.total)}</strong></span>` +
+      `<span>${g.activeBills} bill${g.activeBills === 1 ? "" : "s"}</span>` +
+      `<span class="muted">Last visit: ${esc(g.lastVisit.slice(0, 10) || "—")}</span>`;
+    const detail = document.createElement("div");
+    detail.className = "customer-detail hidden";
+    const rows = g.bills.slice().reverse().map(b => {
+      const bought = (b.lines || []).map(l => `${esc(l.name)} × ${l.qty}`).join(", ");
+      const cancelledTag = b.cancelled ? ` <span class="cancelled-badge">CANCELLED</span>` : "";
+      return `<tr${b.cancelled ? ' class="cancelled"' : ""}><td>${esc(b.date || (b.createdAt || "").slice(0, 10))}</td>
+        <td>${esc(b.billNo)}${cancelledTag}</td><td>${bought}</td>
+        <td class="num">${fmt(b.grandTotal)}</td>
+        <td><button type="button" class="btn small grey print-bill-btn" data-bill-no="${esc(b.billNo)}">Print</button></td></tr>`;
+    }).join("");
+    detail.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Bill No</th><th>Items Bought</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+    detail.querySelectorAll(".print-bill-btn").forEach(btn => {
+      btn.addEventListener("click", () => printBill(btn.dataset.billNo, "customers-receipt"));
+    });
+    head.addEventListener("click", () => detail.classList.toggle("hidden"));
+    box.append(head, detail);
+    list.appendChild(box);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Sales
+// ---------------------------------------------------------------------------
+function renderSales() {
+  const today = todayIST();
+  const active = bills.filter(b => !b.cancelled);
+  const todayBills = active.filter(b => b.date === today);
+  const sum = arr => r2(arr.reduce((s, b) => s + (Number(b.grandTotal) || 0), 0));
+  document.getElementById("sales-today").textContent = fmt(sum(todayBills));
+  document.getElementById("sales-today-count").textContent =
+    `${todayBills.length} bill${todayBills.length === 1 ? "" : "s"} today`;
+  document.getElementById("sales-overall").textContent = fmt(sum(active));
+  document.getElementById("sales-overall-count").textContent =
+    `${active.length} bill${active.length === 1 ? "" : "s"} in total`;
+  const tbody = document.querySelector("#sales-table tbody");
+  tbody.innerHTML = "";
+  const [y, m, d] = today.split("-").map(Number);
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date(Date.UTC(y, m - 1, d - i));
+    const dateStr = dt.toISOString().slice(0, 10);
+    const dayBills = active.filter(b => b.date === dateStr);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${dateStr}${i === 0 ? " (today)" : ""}</td>
+      <td class="num">${dayBills.length}</td>
+      <td class="num">${sum(dayBills).toFixed(2)}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// History
+// ---------------------------------------------------------------------------
+function renderHistory() {
+  const dateEl = document.getElementById("hist-date");
+  if (!dateEl.value) dateEl.value = todayIST();
+  const day = bills.filter(b => b.date === dateEl.value).slice().reverse();
+  const tbody = document.querySelector("#hist-table tbody");
+  tbody.innerHTML = "";
+  day.forEach(b => {
+    const tr = document.createElement("tr");
+    const customer = [(b.customerName || "").trim(), (b.customerPhone || "").trim()]
+      .filter(Boolean).join(" · ") || "Walk-in";
+    if (b.cancelled) tr.className = "cancelled";
+    const cancelledTag = b.cancelled ? ` <span class="cancelled-badge">CANCELLED</span>` : "";
+    tr.innerHTML = `<td>${esc(b.billNo)}${cancelledTag}</td><td>${esc((b.createdAt || "").slice(11, 16))}</td>
+      <td>${esc(customer)}</td>
+      <td class="num">${Number(b.subtotal).toFixed(2)}</td>
+      <td class="num">${(Number(b.cgst) + Number(b.sgst)).toFixed(2)}</td>
+      <td class="num">${Number(b.grandTotal).toFixed(2)}</td><td></td>`;
+    const btn = document.createElement("button");
+    btn.className = "btn small grey"; btn.textContent = "View";
+    btn.addEventListener("click", () => showBillReceipt(b.billNo, "hist-receipt", false));
+    tr.lastElementChild.appendChild(btn);
+    const printBtn = document.createElement("button");
+    printBtn.className = "btn small grey print-bill-btn"; printBtn.textContent = "Print";
+    printBtn.style.marginLeft = "6px";
+    printBtn.addEventListener("click", () => printBill(b.billNo, "hist-receipt"));
+    tr.lastElementChild.appendChild(printBtn);
+    if (!b.cancelled) {
+      const voidBtn = document.createElement("button");
+      voidBtn.className = "btn small"; voidBtn.textContent = "Void";
+      voidBtn.style.marginLeft = "6px";
+      voidBtn.addEventListener("click", () => voidBill(b.billNo));
+      tr.lastElementChild.appendChild(voidBtn);
+    }
+    tbody.appendChild(tr);
+  });
+  const activeDay = day.filter(b => !b.cancelled);
+  const cancelledCount = day.length - activeDay.length;
+  document.getElementById("hist-total").textContent =
+    `Total for ${dateEl.value}: ${fmt(activeDay.reduce((s, b) => s + (Number(b.grandTotal) || 0), 0))}`;
+  document.getElementById("hist-count").textContent =
+    `(${activeDay.length} bills${cancelledCount ? ", " + cancelledCount + " cancelled" : ""})`;
+  document.getElementById("hist-empty").style.display = day.length ? "none" : "";
+}
+document.getElementById("hist-view").addEventListener("click", () => { reloadState(); renderHistory(); });
+
+function voidBill(billNo) {
+  if (!confirm("Void bill " + billNo + "? It will be marked CANCELLED, removed from sales and customer totals, and its stock will be restored. This cannot be undone.")) return;
+  withBillLock(() => {
+    reloadState();
+    const bill = bills.find(b => b.billNo === billNo);
+    if (!bill) { alert("That bill no longer exists."); renderHistory(); return; }
+    if (bill.cancelled) { alert("Bill " + billNo + " is already cancelled. Stock was not restored again."); renderHistory(); return; }
+    const nextBills = bills.map(b => b.billNo === billNo
+      ? { ...b, cancelled: true, cancelledAt: nowIST() } : b);
+    const nextItems = items.map(x => ({ ...x }));
+    let stockChanged = false;
+    (bill.lines || []).forEach(l => {
+      if (l.id === undefined || l.id === null) return; // pre-stock bills never deducted stock
+      const it = nextItems.find(x => String(x.id) === String(l.id));
+      // Restore only what was actually deducted (an oversold line took less
+      // than its qty). Old bills have no stockDeducted and deducted full qty.
+      const restore = Number.isFinite(Number(l.stockDeducted)) && l.stockDeducted !== undefined && l.stockDeducted !== null
+        ? Math.max(0, Number(l.stockDeducted)) : Number(l.qty);
+      if (it && isTracked(it) && restore > 0) {
+        it.stock = Number(it.stock) + restore;
+        stockChanged = true;
+      }
+    });
+    try {
+      const entries = { [KEYS.bills]: nextBills };
+      if (stockChanged) entries[KEYS.items] = nextItems;
+      saveKeys(entries);
+    } catch (err) { alertSaveFailed("the bill cancellation"); return; }
+    bills = nextBills;
+    items = nextItems;
+    renderHistory(); renderItems(); renderBillTable(true);
+    const wrap = document.getElementById("hist-receipt");
+    wrap.innerHTML = receiptHTML(bills.find(b => b.billNo === billNo));
+    wrap.classList.remove("hidden");
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Backup export / import
+// ---------------------------------------------------------------------------
+const BACKUP_REMINDER_DAYS = 7;
+function lastBackupAt() {
+  try {
+    const raw = localStorage.getItem(KEYS.lastBackup);
+    const t = raw ? Date.parse(raw) : NaN;
+    return Number.isFinite(t) ? t : null;
+  } catch { return null; }
+}
+function renderBackupStatus() {
+  const t = lastBackupAt();
+  const label = t ? new Date(t).toLocaleString("en-IN") : "never";
+  const el = document.getElementById("last-backup");
+  if (el) el.textContent = "Last backup: " + label;
+  const reminder = document.getElementById("backup-reminder");
+  const stale = !t || (Date.now() - t) > BACKUP_REMINDER_DAYS * 24 * 60 * 60 * 1000;
+  if (stale && (items.length || bills.length)) {
+    document.getElementById("backup-reminder-text").textContent = t
+      ? "Your last backup was on " + label + ". Export a fresh backup so a cleared browser cannot wipe your bills."
+      : "You have never exported a backup. Your bills live only in this browser — export a backup to keep them safe.";
+    reminder.classList.remove("hidden");
+  } else {
+    reminder.classList.add("hidden");
+  }
+}
+function backupData() {
+  reloadState();
+  return { app: "BillDesk", version: 2, exportedAt: new Date().toISOString(),
+           items, bills, business, billSeq: readSeqMap() };
+}
+function exportBackup() {
+  const data = backupData();
+  const text = JSON.stringify(data, null, 2);
+  const filename = "billdesk-backup-" + todayIST() + ".json";
+  const a = document.createElement("a");
+  let url = null;
+  try {
+    url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.href = url;
+  } catch {
+    a.href = "data:application/json;charset=utf-8," + encodeURIComponent(text);
+  }
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+  try { saveKeys({ [KEYS.lastBackup]: new Date().toISOString() }); } catch { /* reminder stays */ }
+  renderBackupStatus();
+}
+// Returns {items, bills, business, billSeq} or throws Error with a user message.
+function validateBackup(parsed) {
+  if (!isObj(parsed)) throw new Error("the file does not contain a BillDesk backup");
+  if (!Array.isArray(parsed.items) || !Array.isArray(parsed.bills)) {
+    throw new Error("the backup is missing its items or bills list");
+  }
+  const itemsChecked = validateCollection("items", parsed.items);
+  const billsChecked = validateCollection("bills", parsed.bills);
+  if (!itemsChecked || itemsChecked.dropped > 0) throw new Error("some items in the backup are damaged");
+  if (!billsChecked || billsChecked.dropped > 0) throw new Error("some bills in the backup are damaged");
+  let biz = {};
+  if (parsed.business !== undefined) {
+    const bizChecked = validateCollection("business", parsed.business);
+    if (!bizChecked) throw new Error("the business details in the backup are damaged");
+    biz = bizChecked.value;
+  }
+  const seq = isObj(parsed.billSeq) ? { ...parsed.billSeq } : {};
+  // Never let an imported counter reuse a number that exists in the imported bills.
+  for (const b of billsChecked.value) {
+    if (b.date) seq[b.date] = Math.max(Number(seq[b.date]) || 0, maxSeqInBills(b.date, billsChecked.value));
+  }
+  return { items: itemsChecked.value, bills: billsChecked.value, business: biz, billSeq: seq };
+}
+function importBackupText(text) {
+  let parsed;
+  try { parsed = JSON.parse(text); }
+  catch { alert("Import failed: that file is not valid JSON. Nothing was changed."); return false; }
+  let data;
+  try { data = validateBackup(parsed); }
+  catch (err) { alert("Import failed: " + err.message + ". Nothing was changed."); return false; }
+  if (!confirm("Import this backup? It will REPLACE all current data with " +
+      data.items.length + " item(s) and " + data.bills.length + " bill(s) from the file. " +
+      "Export a backup of the current data first if you may need it.")) return false;
+  return withBillLock(() => {
+    // Restoring an older backup must never move the bill counter backwards.
+    const currentSeq = readSeqMap();
+    for (const [date, n] of Object.entries(currentSeq)) {
+      data.billSeq[date] = Math.max(Number(data.billSeq[date]) || 0, Number(n) || 0);
+    }
+    try {
+      saveKeys({ [KEYS.items]: data.items, [KEYS.bills]: data.bills,
+                 [KEYS.business]: data.business, [KEYS.seq]: data.billSeq });
+    } catch (err) { alertSaveFailed("the imported backup"); return false; }
+    reloadState();
+    renderBrand(); renderItems(); renderBillTable(); renderCustomers();
+    renderSales(); renderHistory(); loadBusinessForm(); renderBackupStatus();
+    alert("Backup imported: " + data.items.length + " item(s), " + data.bills.length + " bill(s).");
+    return true;
+  });
+}
+document.getElementById("export-backup").addEventListener("click", exportBackup);
+document.getElementById("backup-reminder-btn").addEventListener("click", exportBackup);
+document.getElementById("import-backup-btn").addEventListener("click", () =>
+  document.getElementById("import-backup-file").click());
+document.getElementById("import-backup-file").addEventListener("change", e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => importBackupText(String(reader.result || ""));
+  reader.onerror = () => alert("Import failed: could not read that file. Nothing was changed.");
+  reader.readAsText(file);
+});
+
+// Keep open tabs in sync: when another tab saves, refresh from storage.
+window.addEventListener("storage", e => {
+  if (e.key && !Object.values(KEYS).includes(e.key)) return;
+  reloadState();
+  renderBrand(); renderItems(); renderBillTable(true);
+  renderCustomers(); renderSales(); renderHistory(); renderBackupStatus();
+});
+
+// Small API surface (also used by automated tests).
+window.BillDesk = { computeTotals, clampDiscount, validateBackup, backupData,
+                    importBackupText, exportBackup, voidBill, printBill, reloadState,
+                    getState: () => ({ items, bills, business }) };
+
+// Init: seed the bill counter from existing bills so numbering continues
+// where the old version left off, then render.
+try {
+  const map = readSeqMap();
+  let changed = false;
+  for (const b of bills) {
+    if (b.date && maxSeqInBills(b.date, bills) > (Number(map[b.date]) || 0)) {
+      map[b.date] = maxSeqInBills(b.date, bills);
+      changed = true;
+    }
+  }
+  if (changed) saveKeys({ [KEYS.seq]: map });
+} catch { /* counter is also derived from bills at allocation time */ }
+showDataWarnings();
+renderBrand();
+renderItems();
+renderBillTable();
+renderBackupStatus();
+</script>
+</body>
+</html>

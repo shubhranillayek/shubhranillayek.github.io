@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Shubhranil Layek — Blog</title>
+<link>https://shubhranillayek.github.io/blog/</link>
+<description>Python, Telegram bots, automation and small-shop software by Shubhranil Layek, a developer based in Durgapur, West Bengal, India.</description>
+<language>en-in</language>
+<atom:link href="https://shubhranillayek.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>I Built a QR Ordering App for a Chai Stall, and the Demo Broke</title>
+<link>https://shubhranillayek.github.io/blog/qr-ordering-app-chai-stall-demo-broke/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/qr-ordering-app-chai-stall-demo-broke/</guid>
+<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+<description>I built a QR ordering app for a small chai stall in West Bengal. The demo broke in front of the owner. Here is what failed and what I fixed that night.</description>
+</item>
+<item>
+<title>Why I Built BillDesk: Billing Software for Small Shops in India</title>
+<link>https://shubhranillayek.github.io/blog/why-i-built-billing-software-small-shops-billdesk/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/why-i-built-billing-software-small-shops-billdesk/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+<description>I built BillDesk, simple billing software for small shops in India, after watching owners fight handwritten bills and stock notebooks. Here is the story.</description>
+</item>
+<item>
+<title>WhatsApp Automation for Small Shops in India: Real Cost and n8n Setup</title>
+<link>https://shubhranillayek.github.io/blog/whatsapp-automation-small-shops-india-cost/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/whatsapp-automation-small-shops-india-cost/</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+<description>WhatsApp automation for small shops in India, explained without the sales talk: real per-message cost, the 24-hour rule, and 5 n8n workflows that help.</description>
+</item>
+<item>
+<title>How to Keep a Telegram Bot Online 24x7 for Free (Python Guide)</title>
+<link>https://shubhranillayek.github.io/blog/keep-telegram-bot-online-24x7-free/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/keep-telegram-bot-online-24x7-free/</guid>
+<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+<description>Your Telegram bot stops when you close your laptop. Here is how to keep a Python Telegram bot online 24x7 for free, polling vs webhook explained simply.</description>
+</item>
+<item>
+<title>What Is a Keylogger? How to Protect Yourself</title>
+<link>https://shubhranillayek.github.io/blog/what-is-a-keylogger-how-to-protect-yourself/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/what-is-a-keylogger-how-to-protect-yourself/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+<description>What is a keylogger? A beginner-friendly guide to how keyloggers steal passwords, the warning signs, how to detect and remove one, and how to stay safe.</description>
+</item>
+<item>
+<title>Build Your First AI Agent in Python (No API Key)</title>
+<link>https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/build-your-first-ai-agent-python/</guid>
+<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+<description>Build your first AI agent in Python with no API key and no extra libraries. A goal, three tools and one simple loop, with full code you can run today.</description>
+</item>
+<item>
+<title>How I Learned Python by Building Bots</title>
+<link>https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/</guid>
+<pubDate>Thu, 26 Nov 2026 13:00:00 +0000</pubDate>
+<description>A final-year BCA student from Durgapur on learning Python by building Telegram bots, automation tools and AI agents, and 28 merged open-source pull requests.</description>
+</item>
+<item>
+<title>Amazon &amp; Flipkart Price Tracker Telegram Bot</title>
+<link>https://shubhranillayek.github.io/blog/price-tracker-bot-amazon-flipkart-telegram/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/price-tracker-bot-amazon-flipkart-telegram/</guid>
+<pubDate>Mon, 23 Nov 2026 03:55:00 +0000</pubDate>
+<description>An Amazon and Flipkart price tracker in one Python Telegram bot: it stores price history, spots fake sale discounts and alerts you when a price drops.</description>
+</item>
+<item>
+<title>WhatsApp Alert When Someone Fills Your Form (n8n)</title>
+<link>https://shubhranillayek.github.io/blog/whatsapp-alert-google-form-n8n/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/whatsapp-alert-google-form-n8n/</guid>
+<pubDate>Sat, 21 Nov 2026 04:00:00 +0000</pubDate>
+<description>Connect your form to WhatsApp with n8n: every enquiry lands on your phone as a WhatsApp alert with the customer's name, phone and question. No code needed.</description>
+</item>
+<item>
+<title>Telegram Chatbot with Google Gemini in n8n: Guide</title>
+<link>https://shubhranillayek.github.io/blog/how-to-build-a-telegram-chatbot-with-google-ai-studio/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/how-to-build-a-telegram-chatbot-with-google-ai-studio/</guid>
+<pubDate>Fri, 20 Nov 2026 03:42:00 +0000</pubDate>
+<description>Build a Telegram chatbot with Google AI Studio (Gemini) in n8n, step by step: BotFather bot, free Gemini API key, ready-made workflow. No coding needed.</description>
+</item>
+<item>
+<title>How to Build a Telegram Bot with Python: Step-by-Step Guide</title>
+<link>https://shubhranillayek.github.io/blog/how-to-build-a-telegram-bot-with-python/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/how-to-build-a-telegram-bot-with-python/</guid>
+<pubDate>Fri, 20 Nov 2026 02:05:00 +0000</pubDate>
+<description>How to build a Telegram bot with Python, step by step: BotFather setup, buttons and typed answers with python-telegram-bot, and keeping it online.</description>
+</item>
+<item>
+<title>WeatherNow: JavaScript Weather App &amp; GitHub Repository</title>
+<link>https://shubhranillayek.github.io/blog/weathernow-javascript-weather-app-github/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/weathernow-javascript-weather-app-github/</guid>
+<pubDate>Sun, 01 Nov 2026 04:17:49 +0000</pubDate>
+<description>Explore WeatherNow by Shubhranil Layek: a JavaScript weather app with 7-day forecasts, AQI, city comparisons and a public GitHub repository.</description>
+</item>
+</channel>
+</rss>
