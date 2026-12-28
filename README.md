@@ -8,7 +8,7 @@ Static personal profile site for [Shubhranil Layek](https://github.com/shubhrani
 - ProfilePage, Person and SoftwareSourceCode JSON-LD matching the visible content.
 - Canonical and social metadata, robots.txt and a sitemap of canonical pages.
 
-- A blog index and project walkthroughs with BlogPosting structured data.
+- A [blog](https://shubhranillayek.github.io/blog/) index and project walkthroughs with BlogPosting structured data.
 
 ## Deployment
 
