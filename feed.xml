@@ -6,7 +6,14 @@
 <description>Python, Telegram bots, automation and small-shop software by Shubhranil Layek, a developer based in Durgapur, West Bengal, India.</description>
 <language>en-in</language>
 <atom:link href="https://shubhranillayek.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>How I Got 29 Pull Requests Merged in Open Source as a Student</title>
+<link>https://shubhranillayek.github.io/blog/29-merged-pull-requests-open-source-student/</link>
+<guid isPermaLink="true">https://shubhranillayek.github.io/blog/29-merged-pull-requests-open-source-student/</guid>
+<pubDate>Mon, 28 Dec 2026 07:00:00 +0000</pubDate>
+<description>I am a final-year BCA student from Durgapur with 29 merged open source pull requests. The daily system, the mistakes, and what maintainers actually merge.</description>
+</item>
 <item>
 <title>I Built a QR Ordering App for a Chai Stall, and the Demo Broke</title>
 <link>https://shubhranillayek.github.io/blog/qr-ordering-app-chai-stall-demo-broke/</link>
@@ -54,7 +61,7 @@
 <link>https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/</link>
 <guid isPermaLink="true">https://shubhranillayek.github.io/blog/how-i-learned-python-building-bots/</guid>
 <pubDate>Thu, 26 Nov 2026 13:00:00 +0000</pubDate>
-<description>A final-year BCA student from Durgapur on learning Python by building Telegram bots, automation tools and AI agents, and 28 merged open-source pull requests.</description>
+<description>A final-year BCA student from Durgapur on learning Python by building Telegram bots, automation tools and AI agents, and 29 merged open-source pull requests.</description>
 </item>
 <item>
 <title>Amazon &amp; Flipkart Price Tracker Telegram Bot</title>
