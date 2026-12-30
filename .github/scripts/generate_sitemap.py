@@ -49,7 +49,9 @@ def existing_lastmods():
         for loc, lastmod in re.findall(
             r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", text
         ):
-            found[loc] = lastmod
+            # Keep the latest lastmod if a URL appears more than once.
+            if loc not in found or lastmod > found[loc]:
+                found[loc] = lastmod
     return found
 
 
@@ -77,6 +79,30 @@ def page_urls():
     return urls
 
 
+def normalize_url(url):
+    """Canonical form for deduping: leading slash, trailing slash for
+    directory-style URLs (so /billdesk and /billdesk/ are the same)."""
+    url = url.strip()
+    if not url.startswith("/"):
+        url = "/" + url
+    if url != "/" and not url.endswith("/"):
+        last_segment = url.rsplit("/", 1)[-1]
+        if "." not in last_segment:  # not a file like /page.html
+            url += "/"
+    return url
+
+
+def dedupe_entries(entries):
+    """One entry per normalized URL, keeping the latest lastmod.
+    First-seen order is preserved (final sort happens in main)."""
+    best = {}
+    for url, lastmod in entries:
+        key = normalize_url(url)
+        if key not in best or lastmod > best[key]:
+            best[key] = lastmod
+    return list(best.items())
+
+
 def sort_key(url):
     # Homepage first, then blog index, then everything else alphabetically.
     if url == "/":
@@ -93,6 +119,9 @@ def main():
         entries.append((url, git_lastmod(rel)))
     for url in EXTRA_URLS:
         entries.append((url, old.get(BASE + url, date.today().isoformat())))
+    # A page can be both scanned from the repo and listed in EXTRA_URLS
+    # (e.g. /billdesk/); dedupe so it appears once, with latest lastmod.
+    entries = dedupe_entries(entries)
     entries.sort(key=lambda e: sort_key(e[0]))
 
     lines = [
